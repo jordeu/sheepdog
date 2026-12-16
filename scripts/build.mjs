@@ -6,6 +6,7 @@ const catalog = publishedCatalog(JSON.parse(await readFile(new URL('data/catalog
 await rm(new URL('dist/', root), { recursive: true, force: true });
 await mkdir(new URL('dist/data/', root), { recursive: true });
 await cp(new URL('site/', root), new URL('dist/', root), { recursive: true });
+await cp(new URL('LICENSE', root), new URL('dist/LICENSE', root));
 const template = await readFile(new URL('site/index.html', root), 'utf8');
 await writeFile(
   new URL('dist/index.html', root),
