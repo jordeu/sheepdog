@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>Sheepdog</title>
+  <rect width="80" height="80" rx="16" fill="#244c3e"/>
+  <g transform="translate(8 8) scale(.8)">
+    <path fill="#fff" d="M40 8 21 17 8 13l3 30 11-5 3 18 15 16 15-16 3-18 11 5 3-30-13 4Z"/>
+    <path fill="#244c3e" d="m40 20-7 23-7 10 14 14 14-14-7-10Z"/>
+    <path fill="#244c3e" d="m23 30 9 3-2 5-7-2Zm34 0-9 3 2 5 7-2Z"/>
+    <path fill="#fff" d="m34 49 6-3 6 3-6 7Z"/>
+  </g>
+</svg>
