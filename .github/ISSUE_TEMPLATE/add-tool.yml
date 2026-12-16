@@ -1,0 +1,31 @@
+name: Suggest a tool
+description: Suggest a tool with downloadable source and a default-branch commit in the last 30 days.
+title: 'Add tool: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We list coordination tools with **downloadable source code** and **a commit on the default branch in the last 30 days**.
+        Any license qualifies. There is no minimum star count. Share a repository and we will check the code.
+  - type: input
+    id: repository
+    attributes:
+      label: Source repository URL
+      description: Link the repository containing the implementation.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Recent activity
+      description: A link to a recent default-branch commit helps us verify activity.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Implementation evidence
+      description: Tell us which workflows to check. Links to the relevant source files are welcome.
+  - type: textarea
+    id: context
+    attributes:
+      label: Categories, platforms, maturity, and caveats
+      description: Explain the tool's role, supported environments, and experimental or archived status.

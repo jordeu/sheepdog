@@ -1,0 +1,31 @@
+name: Correct an entry
+description: Correct a capability, license, status, or compatibility claim.
+title: 'Correction: '
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name or Sheepdog entry URL
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Include the current claim, proposed correction, and any conditions.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source evidence
+      description: Link implementation or license files pinned to a full commit, preferably with line references. Use full URLs for any linked GitHub issues or pull requests.
+    validations:
+      required: true
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: Verification
+      options:
+        - label: I inspected the relevant implementation.
+        - label: I also tested the behavior at runtime (describe versions and setup above).
