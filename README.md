@@ -136,3 +136,7 @@ The example is illustrative. Actual paths must match the source manifest. Implem
 Publish `dist/` under a URL with a trailing slash. The build embeds catalog data in HTML and emits `data/catalog.json`, `data/features.json` and relative assets. It works under `/sheepdog/` without a base URL change.
 
 For GitHub Pages, choose **GitHub Actions** in Settings → Pages and run the Pages workflow on `main`. The target after a successful deployment is [jordeu.github.io/sheepdog](https://jordeu.github.io/sheepdog/). The existing checks workflow includes Chromium. The existing metrics workflow is configured for 05:23 UTC daily and requires repository write access. It commits the snapshot and deploys its own validated build.
+
+## License
+
+Sheepdog is available under the [MIT License](LICENSE). The bundled [Inter](site/assets/fonts/inter-LICENSE.txt) and [Source Serif 4](site/assets/fonts/source-serif-4-LICENSE.txt) fonts use the SIL Open Font License 1.1. Projects listed in the directory retain their own licenses.
