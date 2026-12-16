@@ -1,5 +1,7 @@
 # Sheepdog
 
+[Browse the live directory](https://jordeu.github.io/sheepdog/) · [Compare tools](https://jordeu.github.io/sheepdog/#/browse?view=matrix) · [Find a tool](https://jordeu.github.io/sheepdog/#/choose)
+
 Sheepdog helps developers choose tools for coordinating coding agents. It pairs a searchable, alphabetically ordered directory with a ranked feature guide, project activity and side-by-side comparisons. The catalog covers open-source and source-available projects. Each entry links to its license, inspected source and setup requirements.
 
 We list tools with **publicly downloadable implementation code** and **a default-branch commit within the last 30 days** at the recorded check. Any license qualifies. There is no minimum number of stars, downloads or human contributors. [Suggest a tool on GitHub](https://github.com/jordeu/sheepdog/issues/new?template=add-tool.yml) with the source repository URL.
@@ -135,7 +137,7 @@ The example is illustrative. Actual paths must match the source manifest. Implem
 
 Publish `dist/` under a URL with a trailing slash. The build embeds catalog data in HTML and emits `data/catalog.json`, `data/features.json` and relative assets. It works under `/sheepdog/` without a base URL change.
 
-For GitHub Pages, choose **GitHub Actions** in Settings → Pages and run the Pages workflow on `main`. The target after a successful deployment is [jordeu.github.io/sheepdog](https://jordeu.github.io/sheepdog/). The existing checks workflow includes Chromium. The existing metrics workflow is configured for 05:23 UTC daily and requires repository write access. It commits the snapshot and deploys its own validated build.
+The [Pages workflow](.github/workflows/pages.yml) publishes [Sheepdog](https://jordeu.github.io/sheepdog/) on pushes to `main`. You can also run it manually from `main` in GitHub Actions. The checks workflow includes Chromium. The metrics workflow is configured for 05:23 UTC daily and requires repository write access. It commits the snapshot and deploys its own validated build.
 
 ## License
 
