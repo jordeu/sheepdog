@@ -33,7 +33,9 @@ export const SCOPE_OPTIONS = {
       amp: 'Amp',
       pi: 'Pi',
       copilot: 'Copilot',
-      goose: 'Goose'
+      goose: 'Goose',
+      antigravity: 'Antigravity',
+      qwen: 'Qwen Code'
     }
   },
   os: { label: 'Execution host OS', values: { macos: 'macOS', linux: 'Linux', windows: 'Windows' } },

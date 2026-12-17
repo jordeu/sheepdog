@@ -44,6 +44,7 @@ export const PACKAGES = {
   paseo: '@getpaseo/cli',
   relay: 'agent-relay',
   ruflo: 'ruflo',
+  slayzone: '@slayzone/cli',
   t3code: 't3',
   'vibe-kanban': 'vibe-kanban',
   zeroshot: '@the-open-engine-company/zeroshot'

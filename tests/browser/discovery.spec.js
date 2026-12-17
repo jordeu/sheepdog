@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { tools, firstPageCount } from './catalog.js';
+import { tools, firstPageCount, matches } from './catalog.js';
 import { rankFeatures, alternatives, EXAMPLES } from '../../site/assets/discovery.js';
 import { filterTools, parseRoute, sortTools } from '../../site/assets/model.js';
 import { capabilityResult } from '../../site/assets/capabilities.js';
@@ -9,6 +9,14 @@ const worktree = 'workspaces.runtime.worktree';
 const inbox = 'attention.channels.inbox';
 const push = 'attention.channels.push';
 const ranked = rankFeatures(tools);
+// Quick comparison is available only for two to four matches in the current snapshot.
+const alertForComparison = ranked.find((row) => {
+  if (!row.id.startsWith('attention.')) return false;
+  const count = row.tools.filter((t) => capabilityResult(t, worktree).status === 'yes').length;
+  return count >= 2 && count <= 4;
+}).id;
+const comparisonQuery = 'features=' + worktree + '&features=' + alertForComparison;
+const paired = matches(comparisonQuery);
 const pick = (page, id) => page.locator(`[data-guide-pick="${id}"]`);
 const row = (page, id) => page.locator(`li[data-ranked="${id}"]`);
 const noOverflow = async (page) => {
@@ -81,12 +89,18 @@ test('task examples use live matches, including the exact event and action for d
       );
     } else await expect(page.locator('.tool-table tbody tr')).toHaveCount(firstPageCount(results.length));
     if (id === 'alerts') {
-      await expect(page.locator('.desktop-compare-table .comparison-row').first()).toContainText(
-        'Needs approval'
+      const where = { trigger: 'approval', action: 'open' };
+      const expected = tools.filter(
+        (t) =>
+          t.status === 'active' &&
+          example.features.every((key) => capabilityResult(t, key, where).status === 'yes')
       );
-      expect(results.map((t) => t.id)).toEqual(
-        ['cezar', 'kero', 't3code'].filter((id) => tool(id)?.status === 'active')
-      );
+      expect(results.map((t) => t.id)).toEqual(expected.map((t) => t.id));
+      const requirements = state.page === 'compare'
+        ? page.locator('.desktop-compare-table .comparison-row').first()
+        : page.locator('.filter-chips');
+      await expect(requirements).toContainText('Needs approval');
+      await expect(requirements).toContainText('Open task');
     }
     await page.goBack();
     await expect(page.locator('.guide-selection summary')).toHaveText('1 selected');
@@ -100,19 +114,18 @@ test('pick features across topics and compare the matches directly with their re
   await page.goto('/#/features?q=previous');
   await pick(page, worktree).check();
   await page.locator('#topic-attention').click();
-  await pick(page, inbox).check();
+  await pick(page, alertForComparison).check();
   const group = page.locator('.guide-selection');
-  const results = filterTools(tools, parseRoute('#/browse?features=' + worktree + '&features=' + inbox));
   await expect(group.locator('summary')).toHaveText('2 selected');
-  await expect(group.locator('[role=status]')).toHaveText('View ' + results.length + ' tools');
+  await expect(group.locator('[role=status]')).toHaveText('View ' + paired.length + ' tools');
   await page.reload();
-  await expect(pick(page, inbox)).toBeChecked();
+  await expect(pick(page, alertForComparison)).toBeChecked();
   await group.locator('.quick-compare').click();
   await expect(page.locator('.desktop-compare-table .comparison-section').first()).toContainText(
     'Your requirements'
   );
   await expect(page.locator('.desktop-compare-table thead .tool-name')).toHaveText(
-    results.map((t) => t.name)
+    paired.map((t) => t.name)
   );
   await page.goBack();
   await page.locator('#guide-mode').selectOption('any');
@@ -120,12 +133,13 @@ test('pick features across topics and compare the matches directly with their re
   await expect(page.locator('.filter-chips')).toContainText('Features: ANY');
   await expect(page.locator('#search')).toHaveValue('');
   await expect(page.locator('.tool-table tbody tr')).toHaveCount(
-    firstPageCount(filterTools(tools, parseRoute('#/browse?featureMode=any&features=' + worktree + '&features=' + inbox)).length)
+    firstPageCount(matches('featureMode=any&' + comparisonQuery).length)
   );
 });
 
 test('an empty combination explains recovery and allows individual picks to be removed', async ({ page }) => {
-  await page.goto('/#/features?pick=attention.channels.push&pick=attention.channels.inbox');
+  const disjoint = ranked.find((row) => row.tools.every((t) => capabilityResult(t, inbox).status !== 'yes'));
+  await page.goto('/#/features?pick=' + disjoint.id + '&pick=' + inbox);
   await expect(page.locator('.guide-selection')).toContainText('No matches');
   await page.locator('.guide-selection summary').click();
   await page.locator('[data-action=remove-guide-pick]').first().click();
@@ -135,6 +149,10 @@ test('an empty combination explains recovery and allows individual picks to be r
 });
 
 test('guide matrix keeps partial matches, column drafts, and unknowns in comparisons', async ({ page }) => {
+  const bestCoverage = (...ids) => {
+    const counts = tools.map((t) => ids.filter((id) => capabilityResult(t, id).status === 'yes').length);
+    return Math.max(...counts) + ' of ' + ids.length + ' confirmed';
+  };
   await page.goto('/#/features?pick=' + inbox + '&pick=' + push);
   await page.locator('.guide-selection .matrix-link').click();
   const matrix = page.locator('.matrix-table');
@@ -142,7 +160,7 @@ test('guide matrix keeps partial matches, column drafts, and unknowns in compari
   await expect(matrix.locator('thead a')).toHaveText(['Attention inbox', 'Mobile push']);
   await expect(matrix.locator('tbody tr').first().locator('.coverage')).toHaveText('0 of 2 confirmed');
   await page.locator('#matrix-order').check();
-  await expect(matrix.locator('tbody tr').first().locator('.coverage')).toHaveText('1 of 2 confirmed');
+  await expect(matrix.locator('tbody tr').first().locator('.coverage')).toHaveText(bestCoverage(inbox, push));
   await page.locator('#matrix-columns').click();
   await page.locator('#matrix-search').fill('worktree');
   await page.locator('[data-matrix-feature="' + worktree + '"]').check();
@@ -151,7 +169,7 @@ test('guide matrix keeps partial matches, column drafts, and unknowns in compari
   await page.reload();
   await expect(page.locator('#matrix-order')).toBeChecked();
   await expect(matrix.locator('thead a')).toHaveText(['Attention inbox', 'Mobile push', 'Git worktrees']);
-  await expect(matrix.locator('tbody tr').first().locator('.coverage')).toHaveText('2 of 3 confirmed');
+  await expect(matrix.locator('tbody tr').first().locator('.coverage')).toHaveText(bestCoverage(inbox, push, worktree));
   await page.locator('#matrix-columns').click();
   await page.locator('[data-action=clear-matrix-picks]').click();
   await page.locator('[data-action=use-guide-picks]').click();
@@ -398,13 +416,12 @@ for (const width of [320, 390]) {
     'phone layout keeps both tool names visible, switches pairs and fits the guide at ' + width + 'px',
     async ({ page }) => {
       await page.setViewportSize({ width, height: 812 });
-      await page.goto('/#/features?pick=' + worktree + '&pick=' + inbox);
+      await page.goto('/#/features?pick=' + worktree + '&pick=' + alertForComparison);
       await noOverflow(page);
       await page.locator('.guide-selection summary').click();
       await expect(page.locator('.quick-compare')).toBeVisible();
       await noOverflow(page);
       await page.locator('.quick-compare').click();
-      const paired = filterTools(tools, parseRoute('#/browse?features=' + worktree + '&features=' + inbox));
       await expect(page.locator('.mobile-compare-table .tool-name')).toHaveText(
         paired.slice(0, 2).map((t) => t.name)
       );

@@ -10010,6 +10010,286 @@
       "path": "view.go",
       "sha256": "e4b3ac7af3e4e88d0571685c60f69d02180b559ed1e71bae67ef535efa3cc0cb",
       "lines": 1153
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lines": 202
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "README.md",
+      "sha256": "979db1503b0dc14e75ba66ca1c099e52e85c81dcb6d03113d407991dc4e023c1",
+      "lines": 163
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/api/src/http/mcp-server.ts",
+      "sha256": "decbda2ef94ad932c3134507750f28878175ad311880550f23d03bc56d84d59c",
+      "lines": 260
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/api/src/http/mcp-tools/index.ts",
+      "sha256": "0b45b6a78cffdfc887d35ee0dbe7c627c4813872a2f560b8221da0d34fd4d129",
+      "lines": 33
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/api/src/http/rest-api/agent/_controlled.ts",
+      "sha256": "7d48896853b98cec7b5c6d1bac5ff61d461d933908de9c7aac080d86311524e1",
+      "lines": 205
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+      "sha256": "be5197038dd334e20ac1cbca5a4a161b12dc1c863643247deef3b3a4afa048ff",
+      "lines": 347
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/api/src/http/rest-api/chat/act.ts",
+      "sha256": "255e5b2fc614faa6fad72e57daf8fbd19b0002b054405f8382e4aed5d422bb12",
+      "lines": 265
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/cli/src/api.ts",
+      "sha256": "e9c89be1043c93594728437f20f52924ff680648179ec002cc8c79dad4356f3c",
+      "lines": 338
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/cli/src/commands/agent.ts",
+      "sha256": "893117795302ab2736d72a31d274c3105331cce9c7e4642d9174738038604a4b",
+      "lines": 252
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/cli/src/commands/chat.ts",
+      "sha256": "51aeaa84be5fcf5ce8e541d66efd4f8d796c79f77b130ef9b972ec0820d63bf7",
+      "lines": 624
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/cli/src/commands/tasks/blockers.ts",
+      "sha256": "220b9d0ab423c4f26ab8a933931805ba9b2e85360c1ea7ee0bb37bdc97acd18c",
+      "lines": 96
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/cli/src/commands/tasks/subtask-add.ts",
+      "sha256": "24989871843dd96ee690eb18dbedf94dc6dc4a1fa034a29e55a100e2750989bb",
+      "lines": 56
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/hub/src/composition.ts",
+      "sha256": "a262e728213bcc69444c48d78c0d9b80ad40303fc8016d5e16dd7442f71f2a75",
+      "lines": 3942
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/hub/src/needs-you-watch.ts",
+      "sha256": "ec2a95011b32a38d254a637bf76c98e2bbc73ac53ed43715120bfaac9e808fb3",
+      "lines": 189
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/mobile/src/push/PushProvider.tsx",
+      "sha256": "bf53e51b53d73c6775e3ae5c0d26ab80305ac22ab592d21bf90c495bfa41e860",
+      "lines": 197
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/apps/mobile/src/push/push-controller.ts",
+      "sha256": "04b880f49786514aba7c3dbacbc049044e2292f172d5e7a1bd4ee8b02a31665e",
+      "lines": 125
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/automations/src/server/engine.ts",
+      "sha256": "8d617c5577165de918657aad76e05e007601f3c2683b8cb75d3e6f4446cc4ea2",
+      "lines": 911
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/projects/src/client/EnvironmentTab.tsx",
+      "sha256": "23523efe519a97d104a247df099d9533f953aa2929c579b934d1535da4557077",
+      "lines": 288
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/push/src/server/attention-push.ts",
+      "sha256": "f4e303789f7e9cdbbf6e28a3553c6415f56070a8afbfaef2b4a192fef1746ca3",
+      "lines": 325
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/settings/src/client/tabs/ai-providers/useAiProviderForm.ts",
+      "sha256": "e396f47b2c506a045ed69070f816ac64babdfcb3134aafd40894036d2642f155",
+      "lines": 112
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/tabs-state/src/slay-mode.ts",
+      "sha256": "dffff9aa10840d4a8e92457e1a57a325a74d393cec5fcd35cef985d7e05a1f01",
+      "lines": 1199
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/task-browser/src/client/BrowserPanel.tsx",
+      "sha256": "4ea87622f601bcb665b06a8e13472d929ac3ca48ba89ff0ccafd9d1caed5a910",
+      "lines": 791
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/task-contracts/src/needs-you-notice.ts",
+      "sha256": "c8718f67dea05cb5dfa35309d1ce3d104fb8fc610e406060f4ce04da6cb42779",
+      "lines": 85
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/task-terminals/src/client/TerminalSplitGroup.tsx",
+      "sha256": "ce4e88448e52978537ae7c8f5c42064a29017a72279493f520b7a4a6f43adcd8",
+      "lines": 296
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+      "sha256": "6e0c4546e4340540a7e59188da98eb7a4c4e85c2982b1abaca2c1b07ccdbbc0c",
+      "lines": 1707
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+      "sha256": "0315577768517f535dfae9f9c72505d6623e80a659769c430bb035a419ce5175",
+      "lines": 177
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/task/src/client/views/desktopNotification.ts",
+      "sha256": "ae1fbbee1fab412b944780f7343483177d26368a26d85ee44f444a36f843583e",
+      "lines": 28
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/task/src/server/ops/shared.ts",
+      "sha256": "aca3d2d58ae444e7f2a4d5f258ffe99c79cd332fadf2846683f4aae5398f11c8",
+      "lines": 2162
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/tasks/src/client/KanbanBoard.tsx",
+      "sha256": "7ce1b1c4936e4df13d46a4a3a7c678083a618587e7e5dc365641c16c57f69592",
+      "lines": 447
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/tasks/src/client/KanbanCard.tsx",
+      "sha256": "1f57d219b64331b5c726a2dbd4cc8f7d84105a74ae8b3706802371910e2074be",
+      "lines": 453
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/terminal-contracts/src/session-blocker.ts",
+      "sha256": "d11d075b20f4f8d26ca4a5cd00c6354e60c0db463beec810ab53d01c9a3c47ce",
+      "lines": 87
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/terminal-contracts/src/types.ts",
+      "sha256": "604f40ca78d9d2ed1640a6d8c3960039780048f2144cfad93434234a70062ed8",
+      "lines": 753
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/terminal/src/server/agents/codex/codex-chat-session.ts",
+      "sha256": "07d742fe43b3db506744f9474f1d935380c989e0887d694747cfbda873b048a1",
+      "lines": 2363
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+      "sha256": "5d467cb9fd34341ab4d012b66adf382a9653eb694ef732813cd9d2755a88a5ac",
+      "lines": 4982
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/worktrees/src/client/GitDiffPanel.tsx",
+      "sha256": "60514d989791cb5df445d62d51aedb2f160c71af89ca380e3337e7799b491f9b",
+      "lines": 889
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/worktrees/src/client/useGitDiffTurns.ts",
+      "sha256": "6c81f6eccafe42fc03ba0df8549a32f97b26375b13d93ce94a8b465b3a369467",
+      "lines": 66
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/worktrees/src/server/gh-cli.ts",
+      "sha256": "c86007faf7695ce3290fab1af4ef77f44055bfecdb6c43ff38800f3b72aca24c",
+      "lines": 1584
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+      "sha256": "0536c2db53913f504021ccda6e85742839d4fcce658781c327bf3d51171aa869",
+      "lines": 2844
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "packages/shared/diff-view/src/DiffView.tsx",
+      "sha256": "16c42a7f59dc0691e447d6a601ae4c99aeb7b115ad9c15f1d0ce0bb064599073",
+      "lines": 250
+    },
+    {
+      "tool": "slayzone",
+      "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+      "path": "scripts/publish-npm.sh",
+      "sha256": "11554692ee78c2ee07349e07886a14ab26aec9435850d172c643e34a855515f2",
+      "lines": 525
     }
   ],
   "extendedAt": "2026-12-17"
