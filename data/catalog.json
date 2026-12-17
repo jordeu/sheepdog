@@ -54716,6 +54716,1991 @@
       }
     },
     {
+      "id": "slayzone",
+      "name": "SlayZone",
+      "summary": "Run coding agents in terminals attached to Kanban cards, preview the app in a built-in browser and review changes one agent turn at a time.",
+      "repository": "debuglebowski/slayzone",
+      "aliases": [],
+      "categories": [
+        "command",
+        "terminal",
+        "coordination"
+      ],
+      "interfaces": [
+        "desktop",
+        "web",
+        "cli",
+        "api"
+      ],
+      "execution": [
+        "local",
+        "selfhosted"
+      ],
+      "os": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "autonomy": [
+        "supervised",
+        "assisted",
+        "autonomous"
+      ],
+      "form": "application",
+      "status": "active",
+      "maturity": "evolving",
+      "license": {
+        "name": "Apache-2.0",
+        "osi": true,
+        "path": "LICENSE"
+      },
+      "audit": {
+        "date": "2026-12-17",
+        "commit": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+        "method": "source-inspection",
+        "runtimeTested": false
+      },
+      "notes": [
+        "Point the desktop app at a project folder. Install and sign in to each agent CLI on the machine that runs it. Review the permission flags before starting a task. The Gemini CLI and Qwen Code presets include --yolo by default.",
+        "SlayZone documents full automatic status tracking for Claude Code and partial tracking for Codex, Cursor Agent and OpenCode.",
+        "The slay CLI requires Node.js 24 or later. A self-hosted hub can serve the web interface and connect to other machines. The embedded browser requires the desktop app."
+      ],
+      "compatibilityEvidence": [
+        {
+          "path": "README.md",
+          "line": 15,
+          "end": 46
+        },
+        {
+          "path": "README.md",
+          "line": 82,
+          "end": 85
+        },
+        {
+          "path": "README.md",
+          "line": 125,
+          "end": 131
+        },
+        {
+          "path": "scripts/publish-npm.sh",
+          "line": 130,
+          "end": 143
+        },
+        {
+          "path": "scripts/publish-npm.sh",
+          "line": 227,
+          "end": 253
+        },
+        {
+          "path": "packages/domains/projects/src/client/EnvironmentTab.tsx",
+          "line": 115,
+          "end": 127
+        },
+        {
+          "path": "packages/domains/terminal-contracts/src/types.ts",
+          "line": 269,
+          "end": 281
+        },
+        {
+          "path": "packages/domains/terminal-contracts/src/types.ts",
+          "line": 322,
+          "end": 405
+        }
+      ],
+      "agents": [
+        {
+          "id": "claude",
+          "integration": "Starts Claude Code with a session ID and uses the same ID to resume the conversation.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 269,
+              "end": 281
+            }
+          ]
+        },
+        {
+          "id": "codex",
+          "integration": "Runs the Codex CLI in a terminal or uses Codex app-server for the chat view.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 294,
+              "end": 321
+            },
+            {
+              "path": "packages/domains/terminal/src/server/agents/codex/codex-chat-session.ts",
+              "line": 2350,
+              "end": 2363
+            }
+          ]
+        },
+        {
+          "id": "gemini",
+          "integration": "Runs Gemini CLI in a task terminal. Its resume command targets the latest session.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 322,
+              "end": 333
+            }
+          ]
+        },
+        {
+          "id": "cursor",
+          "integration": "Runs Cursor Agent with the configured flags and can reopen a session by ID.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 359,
+              "end": 370
+            }
+          ]
+        },
+        {
+          "id": "opencode",
+          "integration": "Starts OpenCode and passes the saved session ID when reconnecting.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 371,
+              "end": 382
+            }
+          ]
+        },
+        {
+          "id": "copilot",
+          "integration": "Starts GitHub Copilot CLI with the task’s session ID.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 395,
+              "end": 406
+            }
+          ]
+        },
+        {
+          "id": "antigravity",
+          "integration": "Launches the agy command and can resume a specific Antigravity conversation.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 348,
+              "end": 358
+            }
+          ]
+        },
+        {
+          "id": "qwen",
+          "integration": "Runs Qwen Code with a session ID for starting and resuming work.",
+          "evidence": [
+            {
+              "path": "packages/domains/terminal-contracts/src/types.ts",
+              "line": 383,
+              "end": 394
+            }
+          ]
+        }
+      ],
+      "features": {
+        "communication": {
+          "status": "yes",
+          "summary": "A lead agent can send instructions or follow-up messages to another task’s agent through the slay CLI.",
+          "evidence": [
+            {
+              "path": "packages/apps/cli/src/commands/agent.ts",
+              "line": 126,
+              "end": 133
+            },
+            {
+              "path": "packages/apps/cli/src/commands/agent.ts",
+              "line": 173,
+              "end": 193
+            },
+            {
+              "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+              "line": 216,
+              "end": 244
+            }
+          ]
+        },
+        "delegation": {
+          "status": "yes",
+          "summary": "A lead agent can create linked subtasks, start their agents with instructions and wait for a worker to finish or request input.",
+          "evidence": [
+            {
+              "path": "packages/apps/cli/src/commands/tasks/subtask-add.ts",
+              "line": 32,
+              "end": 55
+            },
+            {
+              "path": "packages/apps/cli/src/commands/agent.ts",
+              "line": 160,
+              "end": 182
+            },
+            {
+              "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+              "line": 216,
+              "end": 244
+            },
+            {
+              "path": "packages/apps/cli/src/commands/agent.ts",
+              "line": 196,
+              "end": 212
+            },
+            {
+              "path": "packages/apps/api/src/http/rest-api/agent/_controlled.ts",
+              "line": 132,
+              "end": 165
+            }
+          ]
+        },
+        "worktrees": {
+          "status": "yes",
+          "summary": "Each task can use its own Git worktree and branch.",
+          "evidence": [
+            {
+              "path": "packages/domains/task/src/server/ops/shared.ts",
+              "line": 841,
+              "end": 863
+            },
+            {
+              "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+              "line": 131,
+              "end": 141
+            },
+            {
+              "path": "packages/domains/task/src/server/ops/shared.ts",
+              "line": 903,
+              "end": 914
+            }
+          ]
+        },
+        "boards": {
+          "status": "yes",
+          "summary": "Move individual tasks or groups of cards between Kanban columns.",
+          "evidence": [
+            {
+              "path": "packages/domains/tasks/src/client/KanbanBoard.tsx",
+              "line": 326,
+              "end": 339
+            },
+            {
+              "path": "packages/domains/tasks/src/client/KanbanBoard.tsx",
+              "line": 352,
+              "end": 380
+            }
+          ]
+        },
+        "review": {
+          "status": "yes",
+          "summary": "Review the changes from an individual agent turn when the task has Git snapshots.",
+          "evidence": [
+            {
+              "path": "packages/domains/worktrees/src/client/GitDiffPanel.tsx",
+              "line": 423,
+              "end": 445
+            },
+            {
+              "path": "packages/domains/worktrees/src/client/useGitDiffTurns.ts",
+              "line": 29,
+              "end": 52
+            },
+            {
+              "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+              "line": 1063,
+              "end": 1081
+            }
+          ]
+        },
+        "merge": {
+          "status": "yes",
+          "summary": "Merge the task branch into its local parent branch and report conflicts.",
+          "evidence": [
+            {
+              "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+              "line": 825,
+              "end": 851
+            }
+          ]
+        },
+        "scheduling": {
+          "status": "yes",
+          "summary": "An enabled cron schedule can run an agent prompt through a configured headless command.",
+          "evidence": [
+            {
+              "path": "packages/domains/automations/src/server/engine.ts",
+              "line": 194,
+              "end": 201
+            },
+            {
+              "path": "packages/domains/automations/src/server/engine.ts",
+              "line": 372,
+              "end": 390
+            },
+            {
+              "path": "packages/domains/automations/src/server/engine.ts",
+              "line": 613,
+              "end": 637
+            },
+            {
+              "path": "packages/domains/automations/src/server/engine.ts",
+              "line": 672,
+              "end": 711
+            }
+          ]
+        },
+        "remote": {
+          "status": "yes",
+          "summary": "The slay CLI can start a task’s agent through a remote SlayZone hub.",
+          "evidence": [
+            {
+              "path": "packages/apps/cli/src/commands/agent.ts",
+              "line": 148,
+              "end": 158
+            },
+            {
+              "path": "packages/apps/cli/src/api.ts",
+              "line": 28,
+              "end": 31
+            },
+            {
+              "path": "packages/apps/cli/src/api.ts",
+              "line": 149,
+              "end": 163
+            },
+            {
+              "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+              "line": 200,
+              "end": 214
+            }
+          ]
+        },
+        "attention": {
+          "status": "yes",
+          "summary": "Slay Mode gathers tasks waiting for input or permissions so you can open them from one queue.",
+          "evidence": [
+            {
+              "path": "packages/domains/tabs-state/src/slay-mode.ts",
+              "line": 569,
+              "end": 581
+            },
+            {
+              "path": "packages/domains/tabs-state/src/slay-mode.ts",
+              "line": 643,
+              "end": 655
+            },
+            {
+              "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+              "line": 1213,
+              "end": 1229
+            },
+            {
+              "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+              "line": 425,
+              "end": 442
+            }
+          ]
+        }
+      },
+      "capabilities": {
+        "agents.integration.cli": [
+          {
+            "status": "yes",
+            "summary": "Builds the selected agent’s launch command with its flags and initial prompt, then runs it in a task terminal.",
+            "implementation": "builtin",
+            "conditions": [
+              "Install and authenticate the agent CLI on the execution host."
+            ],
+            "scope": {
+              "agent": [
+                "claude",
+                "codex",
+                "gemini",
+                "cursor",
+                "opencode",
+                "copilot",
+                "antigravity",
+                "qwen"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/terminal-contracts/src/types.ts",
+                "line": 269,
+                "end": 281
+              },
+              {
+                "path": "packages/domains/terminal-contracts/src/types.ts",
+                "line": 294,
+                "end": 333
+              },
+              {
+                "path": "packages/domains/terminal-contracts/src/types.ts",
+                "line": 348,
+                "end": 406
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2185,
+                "end": 2221
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2399,
+                "end": 2409
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2635,
+                "end": 2638
+              }
+            ]
+          }
+        ],
+        "agents.integration.appserver": [
+          {
+            "status": "yes",
+            "summary": "Codex Chat starts Codex in app-server mode and opens a thread with the selected model and approval policy.",
+            "implementation": "builtin",
+            "conditions": [
+              "Choose Codex Chat and install a compatible Codex CLI."
+            ],
+            "scope": {
+              "agent": [
+                "codex"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/terminal/src/server/agents/codex/codex-chat-session.ts",
+                "line": 2350,
+                "end": 2363
+              },
+              {
+                "path": "packages/domains/terminal/src/server/agents/codex/codex-chat-session.ts",
+                "line": 617,
+                "end": 629
+              }
+            ]
+          }
+        ],
+        "agents.integration.custom": [
+          {
+            "status": "yes",
+            "summary": "Save a custom launch command with optional resume arguments, default flags and patterns for detecting work or errors.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/settings/src/client/tabs/ai-providers/useAiProviderForm.ts",
+                "line": 57,
+                "end": 79
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2185,
+                "end": 2201
+              }
+            ]
+          }
+        ],
+        "sessions.lifecycle.parallel": [
+          {
+            "status": "yes",
+            "summary": "Run multiple terminal or chat sessions side by side in separate panes of a task.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/task-terminals/src/client/TerminalSplitGroup.tsx",
+                "line": 175,
+                "end": 186
+              },
+              {
+                "path": "packages/domains/task-terminals/src/client/TerminalSplitGroup.tsx",
+                "line": 207,
+                "end": 226
+              },
+              {
+                "path": "packages/domains/task-terminals/src/client/TerminalSplitGroup.tsx",
+                "line": 265,
+                "end": 279
+              }
+            ]
+          }
+        ],
+        "sessions.lifecycle.resume": [
+          {
+            "status": "yes",
+            "summary": "Reopens a saved conversation by passing its ID to the agent’s resume command.",
+            "implementation": "builtin",
+            "conditions": [
+              "The agent must still have the saved conversation."
+            ],
+            "scope": {
+              "agent": [
+                "claude",
+                "codex",
+                "cursor",
+                "opencode",
+                "copilot",
+                "antigravity",
+                "qwen"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2137,
+                "end": 2141
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2181,
+                "end": 2201
+              },
+              {
+                "path": "packages/domains/terminal-contracts/src/types.ts",
+                "line": 269,
+                "end": 281
+              },
+              {
+                "path": "packages/domains/terminal-contracts/src/types.ts",
+                "line": 294,
+                "end": 305
+              },
+              {
+                "path": "packages/domains/terminal-contracts/src/types.ts",
+                "line": 348,
+                "end": 406
+              }
+            ]
+          }
+        ],
+        "sessions.lifecycle.interrupt": [
+          {
+            "status": "yes",
+            "summary": "The slay CLI interrupts the open chat turn or sends Ctrl-C to a running terminal session.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 241,
+                "end": 249
+              },
+              {
+                "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+                "line": 332,
+                "end": 346
+              }
+            ]
+          }
+        ],
+        "tasks.organization.board": [
+          {
+            "status": "yes",
+            "summary": "Drag a card or a group of selected tasks to a specific position in another Kanban column.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/tasks/src/client/KanbanBoard.tsx",
+                "line": 326,
+                "end": 339
+              },
+              {
+                "path": "packages/domains/tasks/src/client/KanbanBoard.tsx",
+                "line": 352,
+                "end": 380
+              }
+            ]
+          }
+        ],
+        "tasks.organization.subtasks": [
+          {
+            "status": "yes",
+            "summary": "Create a subtask under a chosen parent and track completed subtasks on the board.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/tasks/subtask-add.ts",
+                "line": 17,
+                "end": 44
+              },
+              {
+                "path": "packages/domains/tasks/src/client/KanbanBoard.tsx",
+                "line": 183,
+                "end": 193
+              },
+              {
+                "path": "packages/domains/tasks/src/client/KanbanBoard.tsx",
+                "line": 363,
+                "end": 379
+              }
+            ]
+          }
+        ],
+        "tasks.organization.dependencies": [
+          {
+            "status": "yes",
+            "summary": "Link a task to one or more blockers and specify whether any or all must reach the requested state.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/tasks/blockers.ts",
+                "line": 23,
+                "end": 50
+              }
+            ]
+          }
+        ],
+        "tasks.planning.delegate": [
+          {
+            "status": "yes",
+            "summary": "An agent can split its own task into subtasks, send instructions to their agents and wait for the first one to finish or ask for help.",
+            "implementation": "builtin",
+            "conditions": [
+              "The lead agent needs access to the slay CLI. Creating the subtask links it to the parent by default. Sending instructions starts the worker."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/tasks/subtask-add.ts",
+                "line": 32,
+                "end": 55
+              },
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 160,
+                "end": 182
+              },
+              {
+                "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+                "line": 216,
+                "end": 244
+              },
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 196,
+                "end": 212
+              },
+              {
+                "path": "packages/apps/api/src/http/rest-api/agent/_controlled.ts",
+                "line": 132,
+                "end": 165
+              }
+            ]
+          }
+        ],
+        "coordination.messages.direct": [
+          {
+            "status": "yes",
+            "summary": "An agent can use slay agent send with another task’s ID to send a message to its chat or submit text to its terminal.",
+            "implementation": "builtin",
+            "conditions": [
+              "The sender needs CLI access to the target task."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 126,
+                "end": 133
+              },
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 173,
+                "end": 193
+              },
+              {
+                "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+                "line": 216,
+                "end": 244
+              }
+            ]
+          }
+        ],
+        "workspaces.runtime.worktree": [
+          {
+            "status": "yes",
+            "summary": "Creates a separate Git checkout and records its path and parent branch on the task.",
+            "implementation": "builtin",
+            "conditions": [
+              "The project must point to a Git repository."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 841,
+                "end": 863
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 131,
+                "end": 141
+              },
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 903,
+                "end": 914
+              }
+            ]
+          }
+        ],
+        "workspaces.provisioning.auto": [
+          {
+            "status": "yes",
+            "summary": "Can create and link a worktree when a task is created. If the machine is unavailable, the task can still be created without its checkout.",
+            "implementation": "builtin",
+            "conditions": [
+              "Enable automatic worktree creation for the project or globally."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 637,
+                "end": 679
+              },
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 680,
+                "end": 697
+              }
+            ]
+          }
+        ],
+        "workspaces.provisioning.custom-base": [
+          {
+            "status": "yes",
+            "summary": "Starts a new task branch from the project’s configured source branch or from HEAD when none is set.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 848,
+                "end": 863
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 131,
+                "end": 141
+              }
+            ]
+          }
+        ],
+        "workspaces.provisioning.ignored": [
+          {
+            "status": "yes",
+            "summary": "Copies ignored files into a new worktree using either all ignored entries or a selection of paths and patterns.",
+            "implementation": "builtin",
+            "conditions": [
+              "Configure which ignored files to copy for the project."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 924,
+                "end": 938
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 632,
+                "end": 658
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 679,
+                "end": 687
+              }
+            ]
+          }
+        ],
+        "workspaces.provisioning.setup": [
+          {
+            "status": "yes",
+            "summary": "Runs .slay/worktree-setup.sh in the new checkout with the repository path, worktree path and source branch in the environment.",
+            "implementation": "builtin",
+            "conditions": [
+              "The script must be present in the new checkout. Task creation continues while the script runs."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 951,
+                "end": 956
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 161,
+                "end": 197
+              }
+            ]
+          }
+        ],
+        "workspaces.cleanup.cleanup": [
+          {
+            "status": "yes",
+            "summary": "Task cleanup removes the linked worktree through Git and keeps it when another active task still shares it.",
+            "implementation": "builtin",
+            "conditions": [
+              "Removal uses Git’s force option. Save any changes you want to keep first."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 585,
+                "end": 607
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 724,
+                "end": 749
+              }
+            ]
+          }
+        ],
+        "workspaces.runtime.container": [
+          {
+            "status": "yes",
+            "summary": "Runs the task terminal inside an existing Docker container with the chosen working directory and shell.",
+            "implementation": "builtin",
+            "conditions": [
+              "The container must already be running and have access to the project and agent CLI."
+            ],
+            "scope": {
+              "runtime": [
+                "container"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/projects/src/client/EnvironmentTab.tsx",
+                "line": 115,
+                "end": 127
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 1508,
+                "end": 1520
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2322,
+                "end": 2329
+              }
+            ]
+          }
+        ],
+        "workspaces.runtime.remote-host": [
+          {
+            "status": "yes",
+            "summary": "Starts the task’s agent session on a connected computer and associates the session with that computer.",
+            "implementation": "builtin",
+            "conditions": [
+              "Connect the execution machine to the hub using a join token."
+            ],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2536,
+                "end": 2547
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2615,
+                "end": 2634
+              },
+              {
+                "path": "scripts/publish-npm.sh",
+                "line": 248,
+                "end": 253
+              }
+            ]
+          }
+        ],
+        "remote.connectivity.ssh": [
+          {
+            "status": "yes",
+            "summary": "Starts an interactive shell on the project’s SSH target and changes to the remote working directory.",
+            "implementation": "builtin",
+            "conditions": [
+              "Configure a reachable SSH target with a usable shell and the agent installed."
+            ],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/projects/src/client/EnvironmentTab.tsx",
+                "line": 115,
+                "end": 127
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 1522,
+                "end": 1543
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2322,
+                "end": 2329
+              }
+            ]
+          }
+        ],
+        "remote.actions.start": [
+          {
+            "status": "yes",
+            "summary": "The slay CLI can start the main chat or terminal agent for a task on a remote hub.",
+            "implementation": "builtin",
+            "conditions": [
+              "Configure the CLI to use a reachable hub and sign in if required."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 148,
+                "end": 158
+              },
+              {
+                "path": "packages/apps/cli/src/api.ts",
+                "line": 28,
+                "end": 31
+              },
+              {
+                "path": "packages/apps/cli/src/api.ts",
+                "line": 149,
+                "end": 163
+              },
+              {
+                "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+                "line": 200,
+                "end": 214
+              }
+            ]
+          }
+        ],
+        "human.input.reply": [
+          {
+            "status": "yes",
+            "summary": "List pending chat questions and send answers by question number, name or header through the slay CLI.",
+            "implementation": "builtin",
+            "conditions": [
+              "The question must still be pending in a chat session."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/chat.ts",
+                "line": 363,
+                "end": 393
+              },
+              {
+                "path": "packages/apps/cli/src/commands/chat.ts",
+                "line": 427,
+                "end": 466
+              },
+              {
+                "path": "packages/apps/api/src/http/rest-api/chat/act.ts",
+                "line": 175,
+                "end": 192
+              }
+            ]
+          }
+        ],
+        "human.approval.tool": [
+          {
+            "status": "yes",
+            "summary": "Allow or deny an individual permission request by its ID. A denial can include feedback for the agent.",
+            "implementation": "builtin",
+            "conditions": [
+              "Use a chat agent with a pending permission request."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/chat.ts",
+                "line": 384,
+                "end": 394
+              },
+              {
+                "path": "packages/apps/cli/src/commands/chat.ts",
+                "line": 413,
+                "end": 425
+              },
+              {
+                "path": "packages/apps/api/src/http/rest-api/chat/act.ts",
+                "line": 175,
+                "end": 192
+              }
+            ]
+          }
+        ],
+        "attention.channels.inbox": [
+          {
+            "status": "yes",
+            "summary": "Slay Mode collects tasks waiting for input, permission or error handling in a queue. Select a row to open the corresponding task.",
+            "implementation": "builtin",
+            "conditions": [
+              "The queue skips archived, completed and snoozed tasks."
+            ],
+            "scope": {
+              "trigger": [
+                "input",
+                "approval",
+                "failure"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 569,
+                "end": 581
+              },
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 643,
+                "end": 655
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 1213,
+                "end": 1229
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 425,
+                "end": 442
+              }
+            ]
+          }
+        ],
+        "attention.channels.os": [
+          {
+            "status": "yes",
+            "summary": "When a task enters the “Needs you” group, a desktop alert appears. Clicking it brings SlayZone forward and opens that task.",
+            "implementation": "builtin",
+            "conditions": [
+              "Enable “Needs you” notifications for a view and allow desktop alerts. SlayZone skips the task in the focused window."
+            ],
+            "scope": {
+              "trigger": [
+                "input",
+                "approval",
+                "failure"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+                "line": 59,
+                "end": 76
+              },
+              {
+                "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+                "line": 129,
+                "end": 153
+              },
+              {
+                "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+                "line": 157,
+                "end": 170
+              },
+              {
+                "path": "packages/domains/task-contracts/src/needs-you-notice.ts",
+                "line": 71,
+                "end": 85
+              },
+              {
+                "path": "packages/domains/task/src/client/views/desktopNotification.ts",
+                "line": 17,
+                "end": 27
+              }
+            ]
+          }
+        ],
+        "attention.channels.push": [
+          {
+            "status": "yes",
+            "summary": "The hub sends a phone alert when a task needs an answer or approval, or its agent stops on an error. Tapping an individual alert opens the task.",
+            "implementation": "builtin",
+            "conditions": [
+              "Enable push on the hub and register a signed-in phone. Questions and permissions use the “ready” setting. Errors have a separate setting."
+            ],
+            "scope": {
+              "trigger": [
+                "input",
+                "approval",
+                "failure"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/apps/hub/src/needs-you-watch.ts",
+                "line": 129,
+                "end": 150
+              },
+              {
+                "path": "packages/domains/terminal-contracts/src/session-blocker.ts",
+                "line": 13,
+                "end": 24
+              },
+              {
+                "path": "packages/domains/task-contracts/src/needs-you-notice.ts",
+                "line": 71,
+                "end": 85
+              },
+              {
+                "path": "packages/apps/hub/src/composition.ts",
+                "line": 1009,
+                "end": 1018
+              },
+              {
+                "path": "packages/domains/push/src/server/attention-push.ts",
+                "line": 69,
+                "end": 84
+              },
+              {
+                "path": "packages/domains/push/src/server/attention-push.ts",
+                "line": 223,
+                "end": 263
+              },
+              {
+                "path": "packages/apps/mobile/src/push/PushProvider.tsx",
+                "line": 109,
+                "end": 116
+              },
+              {
+                "path": "packages/apps/mobile/src/push/push-controller.ts",
+                "line": 106,
+                "end": 114
+              }
+            ]
+          }
+        ],
+        "attention.triggers.input": [
+          {
+            "status": "yes",
+            "summary": "A question or a request for input from an MCP server can put a task in the waiting queue.",
+            "implementation": "builtin",
+            "conditions": [
+              "The agent integration must report the waiting state."
+            ],
+            "scope": {
+              "trigger": [
+                "input"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/terminal-contracts/src/session-blocker.ts",
+                "line": 13,
+                "end": 40
+              },
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 569,
+                "end": 581
+              },
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 643,
+                "end": 655
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 1213,
+                "end": 1229
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 425,
+                "end": 442
+              }
+            ]
+          }
+        ],
+        "attention.triggers.approval": [
+          {
+            "status": "yes",
+            "summary": "The queue distinguishes a pending permission request from a question.",
+            "implementation": "builtin",
+            "conditions": [
+              "The agent integration must report the permission prompt."
+            ],
+            "scope": {
+              "trigger": [
+                "approval"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/terminal-contracts/src/session-blocker.ts",
+                "line": 27,
+                "end": 40
+              },
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 569,
+                "end": 581
+              },
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 643,
+                "end": 655
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 1213,
+                "end": 1229
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 425,
+                "end": 442
+              }
+            ]
+          }
+        ],
+        "attention.triggers.failure": [
+          {
+            "status": "yes",
+            "summary": "Slay Mode queues tasks whose main agent stopped with an error.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "trigger": [
+                "failure"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 569,
+                "end": 581
+              },
+              {
+                "path": "packages/domains/tabs-state/src/slay-mode.ts",
+                "line": 643,
+                "end": 655
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 1213,
+                "end": 1229
+              },
+              {
+                "path": "packages/domains/task/src/client/slay-mode/SlayModeView.tsx",
+                "line": 425,
+                "end": 442
+              }
+            ]
+          }
+        ],
+        "attention.management.jump": [
+          {
+            "status": "yes",
+            "summary": "Click a desktop alert to focus SlayZone and open the task that triggered it.",
+            "implementation": "builtin",
+            "conditions": [
+              "Enable desktop notifications for the relevant view."
+            ],
+            "scope": {
+              "trigger": [
+                "input",
+                "approval",
+                "failure"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task-contracts/src/needs-you-notice.ts",
+                "line": 71,
+                "end": 85
+              },
+              {
+                "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+                "line": 129,
+                "end": 153
+              },
+              {
+                "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+                "line": 157,
+                "end": 170
+              },
+              {
+                "path": "packages/domains/task/src/client/views/desktopNotification.ts",
+                "line": 17,
+                "end": 24
+              }
+            ]
+          }
+        ],
+        "attention.management.focus": [
+          {
+            "status": "yes",
+            "summary": "Skips the desktop alert for the task already open in the focused window.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "trigger": [
+                "input",
+                "approval",
+                "failure"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task-contracts/src/needs-you-notice.ts",
+                "line": 71,
+                "end": 85
+              },
+              {
+                "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+                "line": 129,
+                "end": 153
+              },
+              {
+                "path": "packages/domains/task/src/client/views/ViewNotifier.tsx",
+                "line": 157,
+                "end": 170
+              }
+            ]
+          }
+        ],
+        "git.branches.create": [
+          {
+            "status": "yes",
+            "summary": "Creates a branch with the worktree. Automatic branch names use the task title and fall back to a short task ID.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 670,
+                "end": 678
+              },
+              {
+                "path": "packages/domains/task/src/server/ops/shared.ts",
+                "line": 735,
+                "end": 738
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 131,
+                "end": 141
+              }
+            ]
+          }
+        ],
+        "git.branches.rebase": [
+          {
+            "status": "yes",
+            "summary": "Rebases the task checkout onto the selected branch and reports conflicts that require terminal resolution.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 2122,
+                "end": 2140
+              }
+            ]
+          }
+        ],
+        "git.changes.status": [
+          {
+            "status": "yes",
+            "summary": "Lists staged, unstaged and untracked files separately in the working copy.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 1084,
+                "end": 1104
+              }
+            ]
+          }
+        ],
+        "git.changes.diff": [
+          {
+            "status": "yes",
+            "summary": "View the changes to a selected file and compare staged and unstaged edits.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 1027,
+                "end": 1040
+              },
+              {
+                "path": "packages/domains/worktrees/src/client/GitDiffPanel.tsx",
+                "line": 835,
+                "end": 851
+              }
+            ]
+          }
+        ],
+        "git.changes.stage": [
+          {
+            "status": "yes",
+            "summary": "Stage or unstage individual files in the task checkout.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 925,
+                "end": 931
+              }
+            ]
+          }
+        ],
+        "git.changes.commit": [
+          {
+            "status": "yes",
+            "summary": "Creates a Git commit from staged changes with the supplied message.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 1492,
+                "end": 1494
+              }
+            ]
+          }
+        ],
+        "git.changes.push": [
+          {
+            "status": "yes",
+            "summary": "Pushes the current branch and sets its upstream on origin if it has none.",
+            "implementation": "builtin",
+            "conditions": [
+              "Requires write access to the remote."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 1821,
+                "end": 1841
+              }
+            ]
+          }
+        ],
+        "review.inspection.turn": [
+          {
+            "status": "yes",
+            "summary": "Pick an agent turn to compare its snapshot with the previous snapshot, or with the parent commit for the first turn.",
+            "implementation": "builtin",
+            "conditions": [
+              "The task needs recorded Git snapshots for the selected turn."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/client/GitDiffPanel.tsx",
+                "line": 423,
+                "end": 445
+              },
+              {
+                "path": "packages/domains/worktrees/src/client/useGitDiffTurns.ts",
+                "line": 29,
+                "end": 52
+              },
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 1063,
+                "end": 1081
+              }
+            ]
+          }
+        ],
+        "review.inspection.side-by-side": [
+          {
+            "status": "yes",
+            "summary": "Displays old and new lines in adjacent columns in the Git diff panel.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/client/GitDiffPanel.tsx",
+                "line": 835,
+                "end": 845
+              },
+              {
+                "path": "packages/shared/diff-view/src/DiffView.tsx",
+                "line": 64,
+                "end": 71
+              },
+              {
+                "path": "packages/shared/diff-view/src/DiffView.tsx",
+                "line": 103,
+                "end": 117
+              }
+            ]
+          }
+        ],
+        "review.inspection.unified": [
+          {
+            "status": "yes",
+            "summary": "Displays additions and deletions in a single list when the split view is off.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/client/GitDiffPanel.tsx",
+                "line": 835,
+                "end": 845
+              },
+              {
+                "path": "packages/shared/diff-view/src/DiffView.tsx",
+                "line": 64,
+                "end": 71
+              },
+              {
+                "path": "packages/shared/diff-view/src/DiffView.tsx",
+                "line": 226,
+                "end": 235
+              }
+            ]
+          }
+        ],
+        "delivery.requests.create": [
+          {
+            "status": "yes",
+            "summary": "Pushes the branch and creates a GitHub pull request with a title, description and base branch. Drafts are supported.",
+            "implementation": "builtin",
+            "conditions": [
+              "Requires the GitHub CLI with access to the repository."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/gh-cli.ts",
+                "line": 331,
+                "end": 360
+              }
+            ]
+          }
+        ],
+        "delivery.integration.local": [
+          {
+            "status": "yes",
+            "summary": "Checks out the parent branch if needed and merges the task branch with a merge commit.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 825,
+                "end": 851
+              }
+            ]
+          }
+        ],
+        "delivery.integration.remote": [
+          {
+            "status": "yes",
+            "summary": "Merges a GitHub pull request with the selected strategy and can request automatic merging or branch deletion.",
+            "implementation": "builtin",
+            "conditions": [
+              "Requires the GitHub CLI with access to the repository."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/gh-cli.ts",
+                "line": 524,
+                "end": 535
+              }
+            ]
+          }
+        ],
+        "delivery.integration.conflict": [
+          {
+            "status": "yes",
+            "summary": "Returns a conflict status and the number of affected files when merging into a task worktree fails with conflicts.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "packages/domains/worktrees/src/server/git-worktree.ts",
+                "line": 2142,
+                "end": 2156
+              }
+            ]
+          }
+        ],
+        "automation.triggers.cron": [
+          {
+            "status": "yes",
+            "summary": "Checks enabled schedules every minute and can run a prompt through the chosen agent’s headless command.",
+            "implementation": "builtin",
+            "conditions": [
+              "Configure an AI action with a prompt, a provider that supports headless runs and an available execution machine."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/automations/src/server/engine.ts",
+                "line": 194,
+                "end": 201
+              },
+              {
+                "path": "packages/domains/automations/src/server/engine.ts",
+                "line": 372,
+                "end": 390
+              },
+              {
+                "path": "packages/domains/automations/src/server/engine.ts",
+                "line": 613,
+                "end": 637
+              },
+              {
+                "path": "packages/domains/automations/src/server/engine.ts",
+                "line": 672,
+                "end": 711
+              }
+            ]
+          }
+        ],
+        "automation.triggers.cron-expression": [
+          {
+            "status": "yes",
+            "summary": "Matches five cron fields against the scheduler’s local time. The parser supports wildcards, steps and comma-separated values.",
+            "implementation": "builtin",
+            "conditions": [
+              "Use numeric values for days of the week. The parser does not expand ranges."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/automations/src/server/engine.ts",
+                "line": 79,
+                "end": 98
+              },
+              {
+                "path": "packages/domains/automations/src/server/engine.ts",
+                "line": 377,
+                "end": 390
+              }
+            ]
+          }
+        ],
+        "environment.editor.terminal": [
+          {
+            "status": "yes",
+            "summary": "Open an interactive shell in the task’s working directory alongside agent sessions.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/task-terminals/src/client/TerminalSplitGroup.tsx",
+                "line": 207,
+                "end": 230
+              },
+              {
+                "path": "packages/domains/task-terminals/src/client/TerminalSplitGroup.tsx",
+                "line": 265,
+                "end": 279
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2185,
+                "end": 2195
+              },
+              {
+                "path": "packages/domains/terminal/src/server/runtime/pty-manager.ts",
+                "line": 2399,
+                "end": 2409
+              }
+            ]
+          }
+        ],
+        "environment.preview.browser": [
+          {
+            "status": "yes",
+            "summary": "Open a URL in a task’s browser tab to check a local preview or consult documentation beside the agent.",
+            "implementation": "builtin",
+            "conditions": [
+              "Requires the SlayZone desktop app."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/task-browser/src/client/BrowserPanel.tsx",
+                "line": 468,
+                "end": 488
+              },
+              {
+                "path": "packages/domains/task-browser/src/client/BrowserPanel.tsx",
+                "line": 636,
+                "end": 647
+              },
+              {
+                "path": "packages/domains/task-browser/src/client/BrowserPanel.tsx",
+                "line": 668,
+                "end": 678
+              },
+              {
+                "path": "packages/domains/task-browser/src/client/BrowserPanel.tsx",
+                "line": 749,
+                "end": 764
+              }
+            ]
+          }
+        ],
+        "operations.visibility.status": [
+          {
+            "status": "yes",
+            "summary": "Each Kanban card can show the main agent’s current terminal state and task progress.",
+            "implementation": "builtin",
+            "conditions": [
+              "Automatic status tracking varies by agent. SlayZone documents partial support for Codex, Cursor Agent and OpenCode."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/domains/tasks/src/client/KanbanCard.tsx",
+                "line": 89,
+                "end": 91
+              },
+              {
+                "path": "packages/domains/tasks/src/client/KanbanCard.tsx",
+                "line": 190,
+                "end": 224
+              }
+            ]
+          }
+        ],
+        "extension.api.http": [
+          {
+            "status": "yes",
+            "summary": "HTTP endpoints start a task’s main agent and deliver messages to its chat or terminal.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/api/src/http/rest-api/agent/index.ts",
+                "line": 200,
+                "end": 244
+              }
+            ]
+          }
+        ],
+        "extension.api.cli": [
+          {
+            "status": "yes",
+            "summary": "Request JSON output from slay agent status, start or send so a script can act on the result.",
+            "implementation": "builtin",
+            "conditions": [
+              "The slay CLI requires Node.js 24 or later."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 137,
+                "end": 167
+              },
+              {
+                "path": "packages/apps/cli/src/commands/agent.ts",
+                "line": 179,
+                "end": 193
+              }
+            ]
+          }
+        ],
+        "extension.api.mcp-server": [
+          {
+            "status": "yes",
+            "summary": "The MCP server exposes tools to identify the current task, update it, create subtasks and archive tasks.",
+            "implementation": "builtin",
+            "conditions": [
+              "Connect an agent to SlayZone’s MCP server. Available tools depend on the caller’s identity and access."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "packages/apps/api/src/http/mcp-server.ts",
+                "line": 24,
+                "end": 39
+              },
+              {
+                "path": "packages/apps/api/src/http/mcp-tools/index.ts",
+                "line": 17,
+                "end": 33
+              },
+              {
+                "path": "packages/apps/api/src/http/mcp-server.ts",
+                "line": 169,
+                "end": 191
+              }
+            ]
+          }
+        ]
+      },
+      "sourceAvailable": true,
+      "metrics": {
+        "stars": 192,
+        "forks": 39,
+        "created": "2026-01-24T23:09:49Z",
+        "commit": "2026-12-15T22:44:46Z",
+        "head": "251f8dcb3a6e374961e1594724e2342d0b13a972",
+        "release": "2026-12-15T22:42:03Z",
+        "releaseTag": "v0.48.0",
+        "prerelease": false,
+        "releaseStatus": "published",
+        "activity": {
+          "start": "2026-11-18",
+          "end": "2026-12-15",
+          "daily": [
+            84,
+            13,
+            0,
+            0,
+            7,
+            29,
+            20,
+            17,
+            24,
+            63,
+            10,
+            40,
+            3,
+            98,
+            69,
+            23,
+            7,
+            12,
+            34,
+            29,
+            92,
+            39,
+            75,
+            97,
+            29,
+            30,
+            31,
+            44
+          ],
+          "commits": 1019,
+          "activeDays": 26,
+          "authors": 1,
+          "openers": 2,
+          "participants": 2,
+          "releases": 8,
+          "prereleases": 0
+        },
+        "npmPackage": "@slayzone/cli",
+        "npmDownloads": 2221,
+        "binaryDownloads": 60,
+        "binaryRelease": "v0.48.0",
+        "binaryPublished": "2026-12-15T22:42:03Z",
+        "fetchedAt": "2026-12-17T10:02:52.850Z",
+        "error": null,
+        "attemptedAt": "2026-12-17T10:02:52.850Z"
+      }
+    },
+    {
       "id": "solenta",
       "name": "Solenta",
       "summary": "Organize agent threads on a board, queue worktree changes for integration and get notified when automation pauses.",
@@ -63301,8 +65286,8 @@
     "method": "source-inspection",
     "runtimeTested": false,
     "scope": "Selected implementation paths in downloadable repositories, pinned separately for each tool. Unrecorded capabilities remain unknown.",
-    "facts": 1428,
-    "populated": 163,
+    "facts": 1481,
+    "populated": 164,
     "extendedAt": "2026-12-17"
   },
   "activityCheckedAt": "2026-12-16T11:16:00.208Z",

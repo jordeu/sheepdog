@@ -99,6 +99,24 @@ test('search distinguishes agent names, inboxes, boards and cron syntax from inc
   assert(matchesFeature('automation.triggers.cron', 'weekday'));
 });
 
+test('SlayZone can be found by agent name, CLI support and task workflow', () => {
+  const slayzone = tool('slayzone');
+  assert.equal(slayzone.repository, 'debuglebowski/slayzone');
+  for (const [agent, name] of [['antigravity', 'Antigravity'], ['qwen', 'Qwen Code']]) {
+    const state = parseRoute('#/browse?q=' + encodeURIComponent(name) + '&agents=' + agent);
+    state.filters.features = [
+      'agents.integration.cli',
+      'tasks.organization.board',
+      worktree,
+      'environment.preview.browser'
+    ];
+    state.featureScopes = { 'agents.integration.cli': { agent } };
+    assert(filterTools(tools, state).includes(slayzone));
+  }
+  assert.equal(capabilityResult(slayzone, 'attention.channels.push', { trigger: 'failure' }).status, 'yes');
+  assert.equal(capabilityResult(slayzone, 'attention.channels.push', { action: 'approve' }).status, 'unknown');
+});
+
 test('discovery and comparison routes round-trip independently from directory filters', () => {
   const state = parseRoute(
     '#/compare?compare=dmux&compare=kandev&view=matrix&matrixTopic=git&start=5&topic=review&order=uncommon&find=split&maintained=1&pick=' +
@@ -207,7 +225,16 @@ test('guide matrix keeps unknown tools, independent columns and the selected pro
       worktree
   );
   assert.deepEqual(state.matrixFeatures, [worktree]);
-  assert.equal(filterTools(tools, guideSelection(state)).length, 0);
+  const selection = guideSelection(state);
+  assert.deepEqual(
+    filterTools(tools, selection),
+    tools.filter(
+      (t) =>
+        t.status === 'active' &&
+        capabilityResult(t, inbox).status === 'yes' &&
+        capabilityResult(t, 'attention.channels.push').status === 'yes'
+    )
+  );
   const matrix = guideMatrix(state);
   assert.equal(matrix.view, 'matrix');
   assert.deepEqual(matrix.matrixFeatures, [inbox, 'attention.channels.push']);

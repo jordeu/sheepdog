@@ -1,10 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { firstPageCount, matches } from './catalog.js';
+import { MATCH_PAGE_SIZE, PAGE_SIZE } from '../../site/assets/model.js';
 
 const approvalCount = (action) => {
   const criteria = { 'attention.channels.os': { trigger: 'approval', action } };
   return firstPageCount(matches('features=attention.channels.os&featureScopes=' + encodeURIComponent(JSON.stringify(criteria))).length);
 };
+const failureScope = encodeURIComponent(JSON.stringify({ 'attention.channels.push': { trigger: 'failure' } }));
+const failurePush = 'features=attention.channels.push&featureScopes=' + failureScope;
 const leaf = (page, id, prefix = '.filter-rail') => page.locator(`${prefix} input[data-feature="${id}"]`);
 const search = (page, context = 'rail') => page.locator(`[data-feature-search="${context}"]`);
 
@@ -69,15 +72,16 @@ test('unverified vocabulary is optional, searchable and never a confirmed match'
 });
 
 test('chooser transfers scoped alternative requirements to browsing without changing matches', async ({ page }) => {
-  const scopes = encodeURIComponent(JSON.stringify({'attention.channels.push':{trigger:'failure'}}));
-  await page.goto('/#/choose?step=7&mustHave=attention.channels.push&chooseFeatureScopes='+scopes);
-  await expect(page.getByRole('heading',{name:'0 confirmed matches'})).toBeVisible();
+  const expected = matches(failurePush + '&status=active').map((t) => t.name);
+  await page.goto('/#/choose?step=7&mustHave=attention.channels.push&chooseFeatureScopes=' + failureScope);
+  await expect(page.locator('#confirmed-matches .recommendation h3')).toHaveText(expected.slice(0, MATCH_PAGE_SIZE));
+  if (expected.length) await page.locator('#possible-summary').click();
   await page.locator('#possible-page').selectOption('all');
   const paseo = page.locator('.possible-group .recommendation').filter({has:page.getByRole('heading',{name:'Paseo'})});
   await expect(paseo).toContainText('Missing: Mobile push');
   await page.getByRole('button',{name:'Browse these requirements'}).click();
   await expect(page.locator('.filter-chips')).toContainText('Failure');
-  await expect(page.getByRole('heading',{name:'No tools meet all these requirements.'})).toBeVisible();
+  await expect(page.locator('.tool-table .tool-name')).toHaveText(expected.slice(0, PAGE_SIZE));
 });
 
 test('granular detail and comparisons expose implementation conditions and pinned evidence', async ({ page }) => {
@@ -142,9 +146,11 @@ test('refining a group preserves its conditions in the URL and results', async (
   await search(page).fill('mobile push');
   await leaf(page,'attention.channels.push').check();
   await expect(page.locator('.filter-chips')).toContainText('Notification trigger: Failure');
-  await expect(page.getByRole('heading',{name:'No tools meet all these requirements.'})).toBeVisible();
+  const expected = matches(failurePush).slice(0, PAGE_SIZE).map((t) => t.name);
+  await expect(page.locator('.tool-table .tool-name')).toHaveText(expected);
   await page.reload();
   await expect(page.locator('.filter-chips')).toContainText('Notification trigger: Failure');
+  await expect(page.locator('.tool-table .tool-name')).toHaveText(expected);
 });
 
 test('mobile condition edits preserve focus and filter-panel position', async ({ page }) => {

@@ -1,6 +1,7 @@
 import { TOPICS, WORKFLOWS, matchesFeature } from './discovery.js';
 import {
   CAPABILITIES,
+  SCOPE_OPTIONS,
   capabilityResult,
   evaluateFeatures,
   featureLabel,
@@ -53,18 +54,7 @@ export const LABELS = {
     execution: 'Execution infrastructure',
     coordination: 'Communication & task coordination'
   },
-  agents: {
-    claude: 'Claude Code',
-    codex: 'Codex',
-    cursor: 'Cursor Agent',
-    opencode: 'OpenCode',
-    gemini: 'Gemini CLI',
-    aider: 'Aider',
-    amp: 'Amp',
-    pi: 'Pi',
-    copilot: 'Copilot',
-    goose: 'Goose'
-  },
+  agents: SCOPE_OPTIONS.agent.values,
   os: { macos: 'macOS', linux: 'Linux', windows: 'Windows' },
   interfaces: { desktop: 'Desktop', web: 'Web', tui: 'Terminal UI', cli: 'CLI', api: 'API / protocol' },
   execution: { local: 'Local machine', selfhosted: 'Self-hosted server', managed: 'Managed cloud' },

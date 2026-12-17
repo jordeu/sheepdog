@@ -1529,7 +1529,7 @@ export const FEATURE_GROUPS = [
           {
             "id": "environment.preview.browser",
             "label": "Embedded browser or live task preview",
-            "description": "Embedded browser or live task preview."
+            "description": "Open a running app or web page inside the task so you can check the result alongside the agent’s work."
           },
           {
             "id": "environment.preview.remote-browser",

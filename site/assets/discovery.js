@@ -271,6 +271,7 @@ export const HIGHLIGHTS = {
   'agent-orchestrator': ['tasks.planning.delegate', 'review.agents.reviewer', 'attention.channels.inbox'],
   paperclip: ['tasks.organization.board', 'tasks.organization.dependencies', 'operations.budgets.hard-stop'],
   paseo: ['tasks.planning.delegate', 'attention.channels.push', 'automation.triggers.cron'],
+  slayzone: ['tasks.organization.board', 'workspaces.runtime.worktree', 'environment.preview.browser'],
   t3code: ['workspaces.runtime.worktree', 'attention.channels.os', 'automation.triggers.once'],
   worktrunk: ['workspaces.runtime.worktree', 'git.branches.rebase', 'delivery.integration.squash']
 };
@@ -329,6 +330,7 @@ const SHORT = {
   'review.inspection.side-by-side': 'Split diffs',
   'review.inspection.annotations': 'Line comments',
   'environment.editor.terminal': 'Built-in terminal',
+  'environment.preview.browser': 'Built-in browser',
   'git.changes.push': 'Push branches',
   'git.changes.commit': 'Commit changes',
   'git.changes.stage': 'Stage files',
