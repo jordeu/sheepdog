@@ -9793,7 +9793,224 @@
       "path": "packages/server/src/orchestrator/worktree.ts",
       "sha256": "ef05987167dfd7441e3608d1893565e80b3e72537336191489f6c413c1421ce4",
       "lines": 1520
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": ".github/workflows/release.yml",
+      "sha256": "b6d92ba2de9ea71e4f45179de05d6f11d88986c3c25b0c96b1652d9e11202b35",
+      "lines": 177
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "LICENSE",
+      "sha256": "864055f1a1316e626303804974238ffd4fb1732e500f1059e69a841b9cad0ab4",
+      "lines": 21
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "README.md",
+      "sha256": "cf5ee91a36d5df0261ef3b6c4f37968b909b50debd27cfe00a0fc0da3cea0b91",
+      "lines": 42
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "app.go",
+      "sha256": "580789d16d4bce85d3c418c87c499375ff4395d687689cd2eb866fb518b38762",
+      "lines": 1824
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "docs/agents.md",
+      "sha256": "5a6987a771626619f6f0478e9d67effa2dd3b5cf8a6e12e06dc9a39477547e70",
+      "lines": 100
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "docs/remote.md",
+      "sha256": "d9a050aaf9b4b0916f849af004b423e21af0f50de070c3a3164dc8b08a55f313",
+      "lines": 219
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "docs/sessions.md",
+      "sha256": "812631b1311b18f244d0f14cdb5f4432cbed48972f75a1f664baf3b0c561284d",
+      "lines": 98
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "ended.go",
+      "sha256": "a452495da7693ab730142a42592060c61fd0ad5f89f588dc2571d2603561b9e8",
+      "lines": 279
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "hosts.go",
+      "sha256": "863ba1355a32dd2b557e51bb16a8dbe0bda29d13c67d5f6b894cc9db5ac2cb8a",
+      "lines": 629
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/cli/agents/opencode/tui.js",
+      "sha256": "2b0c001bcdd6dc939554e1b50ccb6f0a1530cabc74f4a3d2f428a4f76961fbc1",
+      "lines": 41
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/cli/agents/pi.ts",
+      "sha256": "68d88495e93ec005dae86bd4394fdbd8d04ec5d8d9d24fbd890cc3a2d97838b7",
+      "lines": 77
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/cli/cli.go",
+      "sha256": "77ded814581c3683427a4ba8b6f08e6dcd4a2be6a83fc3f220e96db53bd7a13c",
+      "lines": 1782
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/cli/events.go",
+      "sha256": "2e7b55d6f266d2a2b4d0ff545e5585237a18eba960a97f8ba09c74b9234b3970",
+      "lines": 416
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/cli/hook.go",
+      "sha256": "248ae175df342dfeea9c5903e3e8ec4ee8142e32eec4ed08f1c5734d12908258",
+      "lines": 722
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/cli/remote.go",
+      "sha256": "c1264812855d29145f0c9379fd61aa9f0d7f192c8ceb79dd23712243cf95029b",
+      "lines": 561
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/conversations.go",
+      "sha256": "cb152e4c976bb8e22b08ef89d98ea1684de6f2e0eaa5c7f56227910e8716d89a",
+      "lines": 632
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/daemon.go",
+      "sha256": "faa7e724e35ab386d4986bd2aa19432db4d81cfa3b0effb5fb24573f3611ac8f",
+      "lines": 910
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/git.go",
+      "sha256": "bdb88537a054451220b2b54fe2b07aa3d2a2d5f6c12c9105cf0677cb77e46205",
+      "lines": 425
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/osc.go",
+      "sha256": "08ebb7305bdbd3b11213a3df51f0d0aa2131d0574d3a0c4ef3b30f29cc7892c2",
+      "lines": 446
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/session.go",
+      "sha256": "84e165a429499e27abefcc59247971d6eba29003bcabc44a81827b0a57f9bf16",
+      "lines": 1010
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/sessions.go",
+      "sha256": "3450e40e8f7e9fcde4252cf323698688ed0c2a990f795af130b8830ba6a354f8",
+      "lines": 562
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/store.go",
+      "sha256": "28e89306c0e62598f7cdc430dc5c74d8c23e711c7e15118c659980ec89d6803a",
+      "lines": 345
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/daemon/worktree.go",
+      "sha256": "4f168e4548da5aa2b741e41b96deecf6c0bbccf64f279d8ad602832d02428eaf",
+      "lines": 232
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/detect/detect.go",
+      "sha256": "430555a1b8cd4a2867d3c182c0b3ac969b7f93eaf2b28c9332c8e89dc96ce1e6",
+      "lines": 721
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/detect/manifests/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "lines": 201
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/git/diff.go",
+      "sha256": "4230eb39f86829768a811df8fe16adefc1be456175ae385bc9df8d36073876d0",
+      "lines": 521
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/git/worktree.go",
+      "sha256": "395b4c537d2907d2a8fdf16846c7cf486a5a1c340ee9f341232f7ae4b5030bf8",
+      "lines": 179
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/remote/transport.go",
+      "sha256": "ea4fd6f270f297d5a0458978f48428f4a2fe8841adf36378d6f514a005f47d09",
+      "lines": 492
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "internal/settings/settings.go",
+      "sha256": "1591481ea2971e9416af90255a6b6a3edef1d90acdea268ae96a321f3fc74b1d",
+      "lines": 668
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "side.go",
+      "sha256": "9886876cdc773a41a892624e7f7461efb7f4daee940e5a9ae2ed2a9c9f944632",
+      "lines": 1414
+    },
+    {
+      "tool": "kero",
+      "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+      "path": "view.go",
+      "sha256": "e4b3ac7af3e4e88d0571685c60f69d02180b559ed1e71bae67ef535efa3cc0cb",
+      "lines": 1153
     }
   ],
-  "extendedAt": "2026-12-16"
+  "extendedAt": "2026-12-17"
 }

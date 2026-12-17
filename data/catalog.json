@@ -32744,6 +32744,1540 @@
       }
     },
     {
+      "id": "kero",
+      "name": "Kero",
+      "summary": "Keep agent terminals running locally or over SSH, jump to sessions that need input and review an agent’s latest edits.",
+      "repository": "egoist/kero",
+      "aliases": [],
+      "categories": [
+        "terminal"
+      ],
+      "interfaces": [
+        "desktop",
+        "cli"
+      ],
+      "execution": [
+        "local",
+        "selfhosted"
+      ],
+      "os": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "autonomy": [
+        "supervised",
+        "assisted"
+      ],
+      "form": "application",
+      "status": "active",
+      "maturity": "evolving",
+      "license": {
+        "name": "MIT",
+        "osi": true,
+        "path": "LICENSE",
+        "note": "Kero includes agent detection rules from Herdr under Apache-2.0."
+      },
+      "audit": {
+        "date": "2026-12-17",
+        "commit": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+        "method": "source-inspection",
+        "runtimeTested": false
+      },
+      "notes": [
+        "Install each agent’s CLI on the machine where it runs. In Kero, choose Install Command Line Tool to add kero to your PATH.",
+        "Run kero skill setup before starting conversations you want to resume. Claude Code requires a trusted folder, Codex asks you to approve the hook and OpenCode needs a service restart.",
+        "Remote machines need the Kero app or server build. Connect over SSH or configure a Tailscale listener."
+      ],
+      "compatibilityEvidence": [
+        {
+          "path": "README.md",
+          "line": 3,
+          "end": 21
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 51,
+          "end": 61
+        },
+        {
+          "path": "docs/agents.md",
+          "line": 10,
+          "end": 31
+        },
+        {
+          "path": "docs/agents.md",
+          "line": 43,
+          "end": 49
+        },
+        {
+          "path": "docs/sessions.md",
+          "line": 60,
+          "end": 65
+        },
+        {
+          "path": "docs/remote.md",
+          "line": 52,
+          "end": 73
+        },
+        {
+          "path": "internal/detect/detect.go",
+          "line": 1,
+          "end": 9
+        },
+        {
+          "path": "internal/detect/manifests/LICENSE"
+        }
+      ],
+      "agents": [
+        {
+          "id": "claude",
+          "integration": "A SessionStart hook records the conversation ID so Kero can reopen it with claude --resume.",
+          "evidence": [
+            {
+              "path": "internal/cli/hook.go",
+              "line": 551,
+              "end": 553
+            },
+            {
+              "path": "internal/cli/hook.go",
+              "line": 36,
+              "end": 65
+            },
+            {
+              "path": "internal/daemon/store.go",
+              "line": 325,
+              "end": 338
+            }
+          ]
+        },
+        {
+          "id": "codex",
+          "integration": "Captures the Codex thread ID at session start and passes it to codex resume.",
+          "evidence": [
+            {
+              "path": "internal/cli/hook.go",
+              "line": 551,
+              "end": 553
+            },
+            {
+              "path": "internal/cli/hook.go",
+              "line": 36,
+              "end": 65
+            },
+            {
+              "path": "internal/daemon/store.go",
+              "line": 325,
+              "end": 338
+            }
+          ]
+        },
+        {
+          "id": "opencode",
+          "integration": "The OpenCode plugin reports the root conversation shown in the pane. Kero can reopen it with --session.",
+          "evidence": [
+            {
+              "path": "internal/cli/agents/opencode/tui.js",
+              "line": 9,
+              "end": 39
+            },
+            {
+              "path": "internal/daemon/store.go",
+              "line": 337,
+              "end": 341
+            }
+          ]
+        },
+        {
+          "id": "pi",
+          "integration": "A Pi extension records the session ID once the transcript exists so Kero can resume it.",
+          "evidence": [
+            {
+              "path": "internal/cli/agents/pi.ts",
+              "line": 28,
+              "end": 56
+            },
+            {
+              "path": "internal/daemon/store.go",
+              "line": 337,
+              "end": 341
+            }
+          ]
+        },
+        {
+          "id": "gemini",
+          "integration": "Identifies Gemini CLI from the foreground command or script in a terminal pane.",
+          "evidence": [
+            {
+              "path": "internal/daemon/daemon.go",
+              "line": 620,
+              "end": 648
+            },
+            {
+              "path": "internal/daemon/session.go",
+              "line": 368,
+              "end": 390
+            }
+          ]
+        },
+        {
+          "id": "cursor",
+          "integration": "Recognizes cursor-agent and selects the Cursor rules for reading its terminal status.",
+          "evidence": [
+            {
+              "path": "internal/daemon/daemon.go",
+              "line": 620,
+              "end": 648
+            },
+            {
+              "path": "internal/detect/detect.go",
+              "line": 60,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "id": "copilot",
+          "integration": "Maps the copilot command to the GitHub Copilot terminal status rules.",
+          "evidence": [
+            {
+              "path": "internal/daemon/daemon.go",
+              "line": 620,
+              "end": 648
+            },
+            {
+              "path": "internal/detect/detect.go",
+              "line": 60,
+              "end": 71
+            }
+          ]
+        },
+        {
+          "id": "amp",
+          "integration": "Recognizes Amp by the executable or script running in the foreground.",
+          "evidence": [
+            {
+              "path": "internal/daemon/daemon.go",
+              "line": 620,
+              "end": 648
+            },
+            {
+              "path": "internal/daemon/session.go",
+              "line": 368,
+              "end": 390
+            }
+          ]
+        },
+        {
+          "id": "aider",
+          "integration": "Identifies an Aider process in the pane by its command name.",
+          "evidence": [
+            {
+              "path": "internal/daemon/daemon.go",
+              "line": 620,
+              "end": 648
+            },
+            {
+              "path": "internal/daemon/session.go",
+              "line": 368,
+              "end": 390
+            }
+          ]
+        },
+        {
+          "id": "goose",
+          "integration": "Identifies a Goose process in the pane by its command name.",
+          "evidence": [
+            {
+              "path": "internal/daemon/daemon.go",
+              "line": 620,
+              "end": 648
+            },
+            {
+              "path": "internal/daemon/session.go",
+              "line": 368,
+              "end": 390
+            }
+          ]
+        }
+      ],
+      "features": {
+        "communication": {
+          "status": "yes",
+          "summary": "An agent can send a prompt to a named session and read the other agent’s terminal output.",
+          "evidence": [
+            {
+              "path": "internal/cli/cli.go",
+              "line": 530,
+              "end": 544
+            },
+            {
+              "path": "internal/cli/cli.go",
+              "line": 554,
+              "end": 583
+            }
+          ]
+        },
+        "delegation": {
+          "status": "unknown",
+          "summary": "Not verified in this focused source audit.",
+          "evidence": []
+        },
+        "worktrees": {
+          "status": "yes",
+          "summary": "Starts a session in a linked Git worktree on a new or existing branch.",
+          "evidence": [
+            {
+              "path": "internal/daemon/sessions.go",
+              "line": 308,
+              "end": 318
+            },
+            {
+              "path": "internal/git/worktree.go",
+              "line": 41,
+              "end": 54
+            }
+          ]
+        },
+        "boards": {
+          "status": "unknown",
+          "summary": "Not verified in this focused source audit.",
+          "evidence": []
+        },
+        "review": {
+          "status": "yes",
+          "summary": "Shows the changes from the last agent turn and lets you keep or revert individual edits once work stops.",
+          "evidence": [
+            {
+              "path": "internal/daemon/session.go",
+              "line": 341,
+              "end": 346
+            },
+            {
+              "path": "side.go",
+              "line": 1281,
+              "end": 1311
+            },
+            {
+              "path": "internal/daemon/git.go",
+              "line": 382,
+              "end": 402
+            }
+          ]
+        },
+        "merge": {
+          "status": "unknown",
+          "summary": "Not verified in this focused source audit.",
+          "evidence": []
+        },
+        "scheduling": {
+          "status": "unknown",
+          "summary": "Not verified in this focused source audit.",
+          "evidence": []
+        },
+        "remote": {
+          "status": "yes",
+          "summary": "Connects to a remote Kero daemon over SSH or a configured Tailscale connection to control its sessions.",
+          "evidence": [
+            {
+              "path": "internal/cli/remote.go",
+              "line": 136,
+              "end": 161
+            },
+            {
+              "path": "internal/remote/transport.go",
+              "line": 227,
+              "end": 270
+            },
+            {
+              "path": "internal/remote/transport.go",
+              "line": 466,
+              "end": 481
+            }
+          ]
+        },
+        "attention": {
+          "status": "yes",
+          "summary": "Sends a desktop alert when a background session needs input or permission. Clicking it opens that session.",
+          "evidence": [
+            {
+              "path": "internal/daemon/osc.go",
+              "line": 158,
+              "end": 163
+            },
+            {
+              "path": "internal/daemon/osc.go",
+              "line": 395,
+              "end": 423
+            },
+            {
+              "path": "app.go",
+              "line": 386,
+              "end": 401
+            },
+            {
+              "path": "app.go",
+              "line": 424,
+              "end": 450
+            }
+          ]
+        }
+      },
+      "capabilities": {
+        "agents.integration.cli": [
+          {
+            "status": "yes",
+            "summary": "Starts an installed agent command in a terminal pane and identifies the foreground agent from its executable or script.",
+            "implementation": "builtin",
+            "conditions": [
+              "Install and configure the CLI on the execution host."
+            ],
+            "scope": {
+              "agent": [
+                "claude",
+                "codex",
+                "opencode",
+                "pi",
+                "gemini",
+                "cursor",
+                "copilot",
+                "amp",
+                "aider",
+                "goose"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/cli/cli.go",
+                "line": 416,
+                "end": 425
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 447,
+                "end": 453
+              },
+              {
+                "path": "internal/daemon/sessions.go",
+                "line": 260,
+                "end": 278
+              },
+              {
+                "path": "internal/daemon/daemon.go",
+                "line": 620,
+                "end": 648
+              }
+            ]
+          }
+        ],
+        "sessions.lifecycle.parallel": [
+          {
+            "status": "yes",
+            "summary": "Runs multiple sessions at once and can split a session into panes with independent commands.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/daemon/sessions.go",
+                "line": 315,
+                "end": 345
+              },
+              {
+                "path": "internal/daemon/sessions.go",
+                "line": 383,
+                "end": 425
+              }
+            ]
+          }
+        ],
+        "sessions.lifecycle.background": [
+          {
+            "status": "yes",
+            "summary": "The kerod daemon keeps the shell and agent running when you leave a pane or quit the app.",
+            "implementation": "builtin",
+            "conditions": [
+              "The host and daemon must stay running. Quit and End All Sessions stops local agents."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/daemon/session.go",
+                "line": 195,
+                "end": 230
+              },
+              {
+                "path": "internal/daemon/session.go",
+                "line": 881,
+                "end": 894
+              },
+              {
+                "path": "app.go",
+                "line": 1675,
+                "end": 1709
+              }
+            ],
+            "enabledByDefault": true
+          }
+        ],
+        "sessions.lifecycle.attach": [
+          {
+            "status": "yes",
+            "summary": "Attaches to a running terminal by mirroring its current screen. Detaching closes the mirror and leaves the process running.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "app.go",
+                "line": 664,
+                "end": 683
+              },
+              {
+                "path": "internal/daemon/session.go",
+                "line": 865,
+                "end": 894
+              }
+            ]
+          }
+        ],
+        "sessions.lifecycle.resume": [
+          {
+            "status": "yes",
+            "summary": "Reopens a saved conversation in its original directory using the agent’s own resume command. If the conversation is still running, Kero selects its pane.",
+            "implementation": "builtin",
+            "conditions": [
+              "Run kero skill setup before starting the conversation so the agent can report its session ID.",
+              "The original directory and the agent’s saved conversation must still exist."
+            ],
+            "scope": {
+              "agent": [
+                "claude",
+                "codex",
+                "opencode",
+                "pi"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/conversations.go",
+                "line": 379,
+                "end": 399
+              },
+              {
+                "path": "internal/daemon/conversations.go",
+                "line": 407,
+                "end": 425
+              },
+              {
+                "path": "internal/daemon/store.go",
+                "line": 325,
+                "end": 342
+              },
+              {
+                "path": "internal/cli/hook.go",
+                "line": 547,
+                "end": 560
+              }
+            ]
+          }
+        ],
+        "sessions.lifecycle.archive": [
+          {
+            "status": "yes",
+            "summary": "Lets you archive an ended conversation in the sidebar and restore it later.",
+            "implementation": "builtin",
+            "conditions": [
+              "Turn on Session History to show ended and archived conversations in the sidebar."
+            ],
+            "scope": {
+              "agent": [
+                "claude",
+                "codex",
+                "opencode",
+                "pi"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "view.go",
+                "line": 353,
+                "end": 361
+              },
+              {
+                "path": "ended.go",
+                "line": 180,
+                "end": 200
+              },
+              {
+                "path": "internal/daemon/conversations.go",
+                "line": 229,
+                "end": 244
+              }
+            ],
+            "enabledByDefault": false
+          }
+        ],
+        "sessions.conversation.groups": [
+          {
+            "status": "yes",
+            "summary": "Groups sessions by project and host in the sidebar. Sessions outside a known project appear together on their host.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "app.go",
+                "line": 519,
+                "end": 554
+              },
+              {
+                "path": "view.go",
+                "line": 353,
+                "end": 357
+              }
+            ]
+          }
+        ],
+        "coordination.messages.direct": [
+          {
+            "status": "yes",
+            "summary": "An agent can use kero prompt to submit a message to another session or pane and read its screen once it stops working.",
+            "implementation": "builtin",
+            "conditions": [
+              "The target must be running and ready for terminal input."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/cli/cli.go",
+                "line": 530,
+                "end": 544
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 554,
+                "end": 583
+              }
+            ]
+          }
+        ],
+        "coordination.coordination.inspect": [
+          {
+            "status": "yes",
+            "summary": "Reads another pane’s current screen, a given number of lines or the full terminal scrollback.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/cli/cli.go",
+                "line": 603,
+                "end": 620
+              },
+              {
+                "path": "internal/daemon/session.go",
+                "line": 922,
+                "end": 943
+              }
+            ]
+          }
+        ],
+        "coordination.coordination.subscribe": [
+          {
+            "status": "yes",
+            "summary": "Streams changes from another session or pane with kero events. A caller can filter for waiting or error states.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/cli/events.go",
+                "line": 253,
+                "end": 279
+              },
+              {
+                "path": "internal/cli/events.go",
+                "line": 292,
+                "end": 319
+              },
+              {
+                "path": "internal/cli/events.go",
+                "line": 351,
+                "end": 368
+              }
+            ]
+          }
+        ],
+        "workspaces.runtime.worktree": [
+          {
+            "status": "yes",
+            "summary": "Runs the session in a linked Git checkout on a new branch or an existing local branch.",
+            "implementation": "builtin",
+            "conditions": [
+              "Requires a Git repository with a main checkout."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/sessions.go",
+                "line": 308,
+                "end": 318
+              },
+              {
+                "path": "internal/daemon/worktree.go",
+                "line": 45,
+                "end": 59
+              },
+              {
+                "path": "internal/git/worktree.go",
+                "line": 41,
+                "end": 54
+              }
+            ]
+          }
+        ],
+        "workspaces.provisioning.auto": [
+          {
+            "status": "yes",
+            "summary": "With kero new --worktree, Kero creates the checkout before starting the first pane and cleans it up if the launch fails.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/cli/cli.go",
+                "line": 416,
+                "end": 434
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 447,
+                "end": 453
+              },
+              {
+                "path": "internal/daemon/sessions.go",
+                "line": 308,
+                "end": 318
+              },
+              {
+                "path": "internal/daemon/sessions.go",
+                "line": 318,
+                "end": 325
+              }
+            ]
+          }
+        ],
+        "workspaces.provisioning.custom-base": [
+          {
+            "status": "yes",
+            "summary": "Uses --base to choose the starting ref for a new worktree branch.",
+            "implementation": "builtin",
+            "conditions": [
+              "An existing branch keeps its current history."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/cli/cli.go",
+                "line": 416,
+                "end": 433
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 447,
+                "end": 451
+              },
+              {
+                "path": "internal/daemon/worktree.go",
+                "line": 57,
+                "end": 81
+              }
+            ]
+          }
+        ],
+        "workspaces.cleanup.cleanup": [
+          {
+            "status": "yes",
+            "summary": "Can remove the worktree when the session closes. Kero keeps shared checkouts and preserves unmerged branches.",
+            "implementation": "builtin",
+            "conditions": [
+              "Removing a checkout with uncommitted changes requires an explicit override."
+            ],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/worktree.go",
+                "line": 203,
+                "end": 231
+              },
+              {
+                "path": "internal/git/worktree.go",
+                "line": 149,
+                "end": 178
+              }
+            ]
+          }
+        ],
+        "workspaces.runtime.remote-host": [
+          {
+            "status": "yes",
+            "summary": "Runs the agent command on a host you select with kero -H. Its daemon owns the new session.",
+            "implementation": "builtin",
+            "conditions": [
+              "Install Kero and the agent on the other machine."
+            ],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/cli/remote.go",
+                "line": 31,
+                "end": 53
+              },
+              {
+                "path": "internal/cli/remote.go",
+                "line": 141,
+                "end": 161
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 434,
+                "end": 453
+              }
+            ]
+          }
+        ],
+        "remote.connectivity.ssh": [
+          {
+            "status": "yes",
+            "summary": "Uses the system SSH client in batch mode to run a bridge to the other machine’s Kero daemon.",
+            "implementation": "builtin",
+            "conditions": [
+              "SSH requires a trusted host key and a login that works without a password prompt."
+            ],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/remote/transport.go",
+                "line": 197,
+                "end": 216
+              },
+              {
+                "path": "internal/remote/transport.go",
+                "line": 227,
+                "end": 232
+              },
+              {
+                "path": "internal/cli/remote.go",
+                "line": 440,
+                "end": 464
+              }
+            ]
+          }
+        ],
+        "remote.connectivity.hosts": [
+          {
+            "status": "yes",
+            "summary": "Combines projects, sessions and panes from local and remote hosts in one window and tracks which machine owns each pane.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "hosts.go",
+                "line": 300,
+                "end": 325
+              },
+              {
+                "path": "hosts.go",
+                "line": 507,
+                "end": 532
+              }
+            ]
+          }
+        ],
+        "remote.actions.start": [
+          {
+            "status": "yes",
+            "summary": "Starts a named session with a command and working directory on a selected remote host.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/cli/remote.go",
+                "line": 136,
+                "end": 161
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 358,
+                "end": 375
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 434,
+                "end": 453
+              }
+            ]
+          }
+        ],
+        "remote.actions.terminal": [
+          {
+            "status": "yes",
+            "summary": "Attaches the desktop terminal to a pane through that host’s connection.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "hosts.go",
+                "line": 64,
+                "end": 75
+              },
+              {
+                "path": "app.go",
+                "line": 664,
+                "end": 705
+              }
+            ]
+          }
+        ],
+        "remote.actions.reply": [
+          {
+            "status": "yes",
+            "summary": "Sends a reply and Enter to a named terminal on the selected remote machine.",
+            "implementation": "builtin",
+            "conditions": [
+              "The target pane must accept terminal input."
+            ],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/cli/remote.go",
+                "line": 136,
+                "end": 161
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 358,
+                "end": 375
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 530,
+                "end": 544
+              },
+              {
+                "path": "internal/cli/cli.go",
+                "line": 554,
+                "end": 566
+              }
+            ]
+          }
+        ],
+        "attention.channels.os": [
+          {
+            "status": "yes",
+            "summary": "Shows a clickable desktop alert when a session needs input or permission, reports an error or finishes work.",
+            "implementation": "builtin",
+            "conditions": [
+              "Requires the app to be running with system notifications allowed.",
+              "Kero skips alerts for the selected session while the app is active and focused."
+            ],
+            "scope": {
+              "trigger": [
+                "input",
+                "approval",
+                "failure",
+                "completion"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 158,
+                "end": 163
+              },
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 395,
+                "end": 423
+              },
+              {
+                "path": "app.go",
+                "line": 386,
+                "end": 401
+              },
+              {
+                "path": "app.go",
+                "line": 424,
+                "end": 450
+              },
+              {
+                "path": "internal/settings/settings.go",
+                "line": 192,
+                "end": 195
+              }
+            ],
+            "enabledByDefault": true
+          }
+        ],
+        "attention.triggers.input": [
+          {
+            "status": "yes",
+            "summary": "When a program reports a question, Kero marks its session as waiting and can show the question in a desktop alert.",
+            "implementation": "builtin",
+            "conditions": [
+              "Kero skips alerts for the selected session while the app is active and focused."
+            ],
+            "scope": {
+              "trigger": [
+                "input"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 158,
+                "end": 163
+              },
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 395,
+                "end": 403
+              },
+              {
+                "path": "app.go",
+                "line": 424,
+                "end": 433
+              },
+              {
+                "path": "app.go",
+                "line": 447,
+                "end": 450
+              }
+            ]
+          }
+        ],
+        "attention.triggers.approval": [
+          {
+            "status": "yes",
+            "summary": "When a program reports that it needs permission, Kero marks its session as waiting and sends a desktop alert.",
+            "implementation": "builtin",
+            "conditions": [
+              "Kero skips alerts for the selected session while the app is active and focused."
+            ],
+            "scope": {
+              "trigger": [
+                "approval"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 158,
+                "end": 163
+              },
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 395,
+                "end": 403
+              },
+              {
+                "path": "app.go",
+                "line": 424,
+                "end": 433
+              },
+              {
+                "path": "app.go",
+                "line": 447,
+                "end": 450
+              }
+            ]
+          }
+        ],
+        "attention.triggers.failure": [
+          {
+            "status": "yes",
+            "summary": "Alerts you when a program reports an error and the session enters the failed state.",
+            "implementation": "builtin",
+            "conditions": [
+              "Kero skips alerts for the selected session while the app is active and focused."
+            ],
+            "scope": {
+              "trigger": [
+                "failure"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 408,
+                "end": 414
+              },
+              {
+                "path": "app.go",
+                "line": 424,
+                "end": 438
+              },
+              {
+                "path": "app.go",
+                "line": 447,
+                "end": 450
+              }
+            ]
+          }
+        ],
+        "attention.management.jump": [
+          {
+            "status": "yes",
+            "summary": "Clicking a desktop notification brings Kero forward and selects the session that sent it.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "trigger": [
+                "input",
+                "approval",
+                "failure",
+                "completion"
+              ],
+              "action": [
+                "open"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 158,
+                "end": 163
+              },
+              {
+                "path": "internal/daemon/osc.go",
+                "line": 395,
+                "end": 423
+              },
+              {
+                "path": "app.go",
+                "line": 386,
+                "end": 401
+              },
+              {
+                "path": "app.go",
+                "line": 424,
+                "end": 450
+              }
+            ]
+          }
+        ],
+        "attention.management.focus": [
+          {
+            "status": "yes",
+            "summary": "Suppresses alerts for the selected session while the Kero window is active and focused.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "app.go",
+                "line": 414,
+                "end": 429
+              },
+              {
+                "path": "app.go",
+                "line": 599,
+                "end": 601
+              }
+            ]
+          }
+        ],
+        "git.branches.create": [
+          {
+            "status": "yes",
+            "summary": "Creates a named branch for a new worktree, starting from the default branch when available or a chosen ref.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {
+              "runtime": [
+                "worktree"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/worktree.go",
+                "line": 57,
+                "end": 81
+              },
+              {
+                "path": "internal/daemon/worktree.go",
+                "line": 92,
+                "end": 96
+              },
+              {
+                "path": "internal/git/worktree.go",
+                "line": 41,
+                "end": 54
+              }
+            ]
+          }
+        ],
+        "git.changes.status": [
+          {
+            "status": "yes",
+            "summary": "Lists changed files with their status, previous paths and counts of added and removed lines.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/daemon/git.go",
+                "line": 334,
+                "end": 351
+              }
+            ]
+          }
+        ],
+        "git.changes.diff": [
+          {
+            "status": "yes",
+            "summary": "Compares the working tree with HEAD, the branch point or the start of the last turn. The temporary Git index includes untracked files that Git does not ignore.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/git/diff.go",
+                "line": 21,
+                "end": 47
+              },
+              {
+                "path": "internal/git/diff.go",
+                "line": 57,
+                "end": 83
+              },
+              {
+                "path": "internal/git/diff.go",
+                "line": 168,
+                "end": 183
+              }
+            ]
+          }
+        ],
+        "review.inspection.turn": [
+          {
+            "status": "yes",
+            "summary": "Captures a snapshot when the agent starts work. The Last Turn view lets you keep or revert individual changes against that snapshot.",
+            "implementation": "builtin",
+            "conditions": [
+              "Git status tracking must be on. Reverting requires an idle worktree and an unchanged file."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/daemon/session.go",
+                "line": 341,
+                "end": 346
+              },
+              {
+                "path": "internal/daemon/git.go",
+                "line": 276,
+                "end": 306
+              },
+              {
+                "path": "side.go",
+                "line": 1295,
+                "end": 1311
+              },
+              {
+                "path": "internal/daemon/git.go",
+                "line": 371,
+                "end": 402
+              }
+            ]
+          }
+        ],
+        "review.inspection.unified": [
+          {
+            "status": "yes",
+            "summary": "Displays removed and added lines in one column when you select the unified layout or the automatic view is narrow.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "side.go",
+                "line": 1270,
+                "end": 1294
+              }
+            ]
+          }
+        ],
+        "review.inspection.side-by-side": [
+          {
+            "status": "yes",
+            "summary": "Shows the old and new text in adjacent columns in split mode or when the automatic layout has enough space.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "side.go",
+                "line": 1270,
+                "end": 1294
+              }
+            ]
+          }
+        ],
+        "recovery.failure.reconnect": [
+          {
+            "status": "yes",
+            "summary": "Reconnects after a lost connection and reattaches to the host’s running sessions as you open them.",
+            "implementation": "builtin",
+            "conditions": [
+              "The remote host and its daemon must remain running."
+            ],
+            "scope": {
+              "runtime": [
+                "remote"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "hosts.go",
+                "line": 436,
+                "end": 473
+              },
+              {
+                "path": "app.go",
+                "line": 664,
+                "end": 683
+              },
+              {
+                "path": "internal/daemon/session.go",
+                "line": 881,
+                "end": 894
+              }
+            ]
+          }
+        ],
+        "recovery.failure.restart": [
+          {
+            "status": "yes",
+            "summary": "Restores panes and scrollback after kerod restarts. It can resume a recorded agent conversation or open a fresh shell.",
+            "implementation": "builtin",
+            "conditions": [
+              "Session restoration and agent resumption must be enabled.",
+              "Run kero skill setup before starting the conversation so the agent can report its session ID."
+            ],
+            "scope": {
+              "agent": [
+                "claude",
+                "codex",
+                "opencode",
+                "pi"
+              ]
+            },
+            "evidence": [
+              {
+                "path": "internal/daemon/store.go",
+                "line": 207,
+                "end": 225
+              },
+              {
+                "path": "internal/daemon/store.go",
+                "line": 271,
+                "end": 311
+              },
+              {
+                "path": "internal/daemon/store.go",
+                "line": 325,
+                "end": 342
+              },
+              {
+                "path": "internal/settings/settings.go",
+                "line": 163,
+                "end": 167
+              }
+            ]
+          }
+        ],
+        "environment.editor.terminal": [
+          {
+            "status": "yes",
+            "summary": "Starts a shell in the selected working directory and connects its pseudo-terminal to the pane.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/daemon/session.go",
+                "line": 159,
+                "end": 174
+              },
+              {
+                "path": "internal/daemon/session.go",
+                "line": 195,
+                "end": 230
+              },
+              {
+                "path": "app.go",
+                "line": 689,
+                "end": 708
+              }
+            ]
+          }
+        ],
+        "operations.visibility.status": [
+          {
+            "status": "yes",
+            "summary": "Uses agent-specific screen rules to distinguish working, waiting and idle panes. The sidebar counts waiting, running and unseen finished sessions.",
+            "implementation": "builtin",
+            "conditions": [
+              "Status detection depends on the agent’s terminal output or explicit status reports."
+            ],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/daemon/session.go",
+                "line": 459,
+                "end": 498
+              },
+              {
+                "path": "view.go",
+                "line": 858,
+                "end": 863
+              }
+            ]
+          }
+        ],
+        "extension.api.cli": [
+          {
+            "status": "yes",
+            "summary": "Returns session and project lists as JSON for scripts. The events command can stream matching changes as JSON.",
+            "implementation": "builtin",
+            "conditions": [],
+            "scope": {},
+            "evidence": [
+              {
+                "path": "internal/cli/cli.go",
+                "line": 377,
+                "end": 402
+              },
+              {
+                "path": "internal/cli/events.go",
+                "line": 351,
+                "end": 368
+              }
+            ]
+          }
+        ]
+      },
+      "sourceAvailable": true,
+      "metrics": {
+        "stars": 1527,
+        "forks": 168,
+        "created": "2026-07-18T09:31:32Z",
+        "commit": "2026-12-15T09:50:42Z",
+        "head": "8e3220abc80196f5f16a1d1a0f917749e3423394",
+        "release": "2026-11-19T01:02:14Z",
+        "releaseTag": "v2.1.36",
+        "prerelease": false,
+        "releaseStatus": "published",
+        "activity": {
+          "start": "2026-11-18",
+          "end": "2026-12-15",
+          "daily": [
+            7,
+            10,
+            0,
+            37,
+            58,
+            11,
+            7,
+            22,
+            19,
+            16,
+            6,
+            7,
+            0,
+            0,
+            0,
+            10,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "commits": 214,
+          "activeDays": 15,
+          "authors": 8,
+          "openers": 22,
+          "participants": 23,
+          "releases": 1,
+          "prereleases": 0
+        },
+        "npmPackage": null,
+        "npmDownloads": null,
+        "binaryDownloads": 2603,
+        "binaryRelease": "v2.1.36",
+        "binaryPublished": "2026-11-19T01:02:14Z",
+        "fetchedAt": "2026-12-17T09:09:46.730Z",
+        "error": null,
+        "attemptedAt": "2026-12-17T09:09:46.730Z"
+      }
+    },
+    {
       "id": "kettu",
       "name": "Kettu",
       "summary": "Run coding sessions through native adapters, keep a terminal nearby and commit changes from an automated fix.",
@@ -61767,9 +63301,9 @@
     "method": "source-inspection",
     "runtimeTested": false,
     "scope": "Selected implementation paths in downloadable repositories, pinned separately for each tool. Unrecorded capabilities remain unknown.",
-    "facts": 1391,
-    "populated": 157,
-    "extendedAt": "2026-12-16"
+    "facts": 1428,
+    "populated": 163,
+    "extendedAt": "2026-12-17"
   },
   "activityCheckedAt": "2026-12-16T11:16:00.208Z",
   "activityWindowDays": 30,
