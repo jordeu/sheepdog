@@ -208,7 +208,7 @@ export const FEATURE_GROUPS = [
           {
             "id": "sessions.conversation.groups",
             "label": "Organize sessions into groups",
-            "description": "Group sessions by project or policy without assuming task parentage."
+            "description": "Keep related sessions together so you can find the agents working on a particular project."
           },
           {
             "id": "sessions.conversation.auto-title",
@@ -619,7 +619,7 @@ export const FEATURE_GROUPS = [
           {
             "id": "remote.connectivity.hosts",
             "label": "Manage multiple execution hosts in one interface",
-            "description": "Manage multiple execution hosts in one interface."
+            "description": "See sessions from several machines in one place and identify which machine runs each agent."
           },
           {
             "id": "remote.connectivity.host-routing",
@@ -655,7 +655,7 @@ export const FEATURE_GROUPS = [
           {
             "id": "remote.actions.terminal",
             "label": "Open or attach to an agent terminal remotely",
-            "description": "Open or attach to an agent terminal remotely."
+            "description": "Connect to an agent’s terminal from another machine to read its output and send input."
           },
           {
             "id": "remote.actions.handoff",
@@ -1031,7 +1031,7 @@ export const FEATURE_GROUPS = [
           {
             "id": "review.inspection.turn",
             "label": "Review changes by agent turn or checkpoint",
-            "description": "Review changes by agent turn or checkpoint."
+            "description": "Compare files with a snapshot taken before an agent started work so you can review its latest edits separately from earlier changes."
           },
           {
             "id": "review.inspection.side-by-side",
@@ -1405,12 +1405,12 @@ export const FEATURE_GROUPS = [
           {
             "id": "recovery.failure.reconnect",
             "label": "Reconnect the UI without losing running work",
-            "description": "Reconnect the UI without losing running work."
+            "description": "Return to a running session after a network interruption. The machine running the agent must stay available."
           },
           {
             "id": "recovery.failure.restart",
             "label": "Recover work after daemon/service restart",
-            "description": "Recover work after daemon/service restart."
+            "description": "Restore sessions after the service that runs them restarts. Check whether it recovers the conversation, terminal output or both."
           },
           {
             "id": "recovery.failure.dead-worker",

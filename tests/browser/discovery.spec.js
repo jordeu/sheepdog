@@ -84,7 +84,9 @@ test('task examples use live matches, including the exact event and action for d
       await expect(page.locator('.desktop-compare-table .comparison-row').first()).toContainText(
         'Needs approval'
       );
-      expect(results.map((t) => t.id)).toEqual(['cezar', 't3code']);
+      expect(results.map((t) => t.id)).toEqual(
+        ['cezar', 'kero', 't3code'].filter((id) => tool(id)?.status === 'active')
+      );
     }
     await page.goBack();
     await expect(page.locator('.guide-selection summary')).toHaveText('1 selected');

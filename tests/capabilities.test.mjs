@@ -53,6 +53,14 @@ test('notification channel, trigger and action must be supported in the same fac
   assert.equal(capabilityResult(tool('paseo'), 'attention.channels.push', { trigger: 'approval', action: 'approve' }).status, 'unknown');
 });
 
+test('Kero tracks CLI launch and conversation recovery separately for each agent', () => {
+  const kero = tool('kero');
+  assert.equal(kero.repository, 'egoist/kero');
+  assert.equal(capabilityResult(kero, 'agents.integration.cli', { agent: 'gemini' }).status, 'yes');
+  assert.equal(capabilityResult(kero, 'sessions.lifecycle.resume', { agent: 'gemini' }).status, 'unknown');
+  assert.equal(capabilityResult(kero, 'sessions.lifecycle.resume', { agent: 'codex' }).status, 'yes');
+});
+
 test('separate provider facts cannot invent a matching provider/runtime combination', () => {
   const clone = structuredClone(tool('agentapi'));
   const fact = { status: 'yes', summary: 'Test fixture', conditions: [], implementation: 'builtin', evidence: [] };
