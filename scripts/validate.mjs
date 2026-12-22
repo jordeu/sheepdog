@@ -15,6 +15,7 @@ assert.equal(catalog.activityWindowDays, ACTIVE_DAYS);
 assert(Number.isFinite(Date.parse(catalog.activityCheckedAt)), 'Missing eligibility check timestamp');
 let claims = 0;
 const files = new Map(manifest.files.map((f) => [f.tool + '/' + f.path, f]));
+const unusedFiles = new Set(files.keys());
 assert.equal(files.size, manifest.files.length, 'Duplicate source manifest entry');
 function validateMetrics(tool) {
   const m = tool.metrics;
@@ -80,12 +81,14 @@ function evidence(tool, e, implementation = false) {
     e.path.split('/').every((part) => part && part !== '.' && part !== '..' && !part.includes('\\')),
     `${tool.id}: invalid source path`
   );
-  const file = files.get(tool.id + '/' + e.path);
+  const key = tool.id + '/' + e.path;
+  const file = files.get(key);
   assert(
     file && file.commit === tool.audit.commit,
     `${tool.id}: missing pinned source manifest for ${e.path}`
   );
   assert(/^[a-f0-9]{64}$/.test(file.sha256), 'Invalid source checksum');
+  unusedFiles.delete(key);
   if (e.line)
     assert(
       Number.isInteger(e.line) && e.line > 0 && e.line <= file.lines,
@@ -104,6 +107,7 @@ const validDate = (date) =>
   Number.isFinite(Date.parse(date)) &&
   new Date(date).toISOString().slice(0, 10) === date;
 assert(validDate(catalog.reviewedAt));
+assert.equal(manifest.reviewedAt, catalog.reviewedAt);
 assert(
   validDate(catalog.capabilityAudit.extendedAt) && catalog.capabilityAudit.extendedAt >= catalog.reviewedAt
 );
@@ -166,6 +170,8 @@ for (const tool of reviewed) {
   assert(tool.license.name.length > 0);
   evidence(tool, { path: tool.license.path });
   for (const e of tool.compatibilityEvidence) evidence(tool, e);
+  const agents = new Set(tool.agents.map((a) => a.id));
+  assert.equal(agents.size, tool.agents.length, `${tool.id}: duplicate agent integration`);
   for (const agent of tool.agents) {
     validateInspectionDate(tool, agent);
     assert(Object.hasOwn(LABELS.agents, agent.id));
@@ -199,11 +205,14 @@ for (const tool of reviewed) {
       for (const [key, values] of Object.entries(fact.scope)) {
         assert(SCOPE_OPTIONS[key] && key !== 'implementation', `Unknown scope ${key}`);
         assert(Array.isArray(values) && values.length);
-        for (const value of values)
+        for (const value of values) {
           assert(
             value === '*' || Object.hasOwn(SCOPE_OPTIONS[key].values, value),
             `${tool.id}: invalid ${key} ${value}`
           );
+          if (key === 'agent' && value !== '*' && fact.status === 'yes')
+            assert(agents.has(value), `${tool.id}: ${id} is missing the ${value} integration`);
+        }
       }
       if (fact.maturity) assert(Object.hasOwn(LABELS.maturity, fact.maturity));
       if (fact.enabledByDefault !== undefined) assert.equal(typeof fact.enabledByDefault, 'boolean');
@@ -243,6 +252,7 @@ for (const file of manifest.files) {
   );
 }
 assert.deepEqual(publishedCatalog(catalog).capabilityAudit, catalog.capabilityAudit);
+assert.deepEqual([...unusedFiles], [], 'Unreferenced files in the audit manifest');
 console.log(
   `Validated ${active.size} listed tools and ${catalog.dormant.length} inactive records. ${claims} broad claims, ${granularClaims} granular facts, ${files.size} pinned files.`
 );

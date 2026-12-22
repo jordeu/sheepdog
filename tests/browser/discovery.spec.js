@@ -101,6 +101,7 @@ test('task examples use live matches, including the exact event and action for d
         : page.locator('.filter-chips');
       await expect(requirements).toContainText('Needs approval');
       await expect(requirements).toContainText('Open task');
+      expect(state.featureScopes['attention.channels.os']).toEqual(where);
     }
     await page.goBack();
     await expect(page.locator('.guide-selection summary')).toHaveText('1 selected');
@@ -146,6 +147,27 @@ test('an empty combination explains recovery and allows individual picks to be r
   await expect(page.locator('.guide-selection [role=status] a')).toBeVisible();
   await page.locator('[data-action=clear-guide-picks]').click();
   await expect(page.locator('.guide-selection')).toHaveCount(0);
+});
+
+test('the matrix distinguishes bulk staging from selected changes and links to the hunk evidence', async ({
+  page
+}) => {
+  const columns = ['git.changes.stage-all', 'git.changes.stage', 'git.changes.stage-hunk'];
+  const path = '/#/browse?view=matrix&matrixFeature=' + columns.join('&matrixFeature=');
+  const matrix = page.locator('.matrix-table');
+  await page.goto(path + '&q=AgentVan');
+  const snapshot = matrix.locator('[data-tool="agentvan"]');
+  await expect(snapshot).toHaveCount(3);
+  await expect(snapshot.nth(0)).toHaveClass(/yes/);
+  await expect(snapshot.nth(1)).toHaveClass(/unknown/);
+  await expect(snapshot.nth(2)).toHaveClass(/unknown/);
+  await page.locator('#search').fill('Ordewell');
+  const hunk = matrix.locator('[data-tool="ordewell"][data-requirement="git.changes.stage-hunk"]');
+  await expect(hunk).toHaveClass(/yes/);
+  await hunk.click();
+  const dialog = page.locator('#evidence-dialog');
+  await expect(dialog).toContainText('Ordewell');
+  await expect(dialog.locator('a[href*="/blob/"]').first()).toHaveAttribute('href', /\/blob\/[0-9a-f]{40}\/.+#L\d+/);
 });
 
 test('guide matrix keeps partial matches, column drafts, and unknowns in comparisons', async ({ page }) => {
@@ -203,13 +225,17 @@ test('mobile matrix can choose columns independently from the project filters', 
   await noOverflow(page);
 });
 
-test('feature detail shows trigger exclusions, pinned source, related links, and matched tools', async ({
+test('feature detail shows agent exclusions and scoped push conditions alongside pinned sources', async ({
   page
 }) => {
+  await page.goto('/#/feature/sessions.lifecycle.resume');
+  const prowl = page.locator('.feature-tool').filter({ hasText: 'Prowl' });
+  await expect(prowl).toContainText('explicitly reject the resume action');
+  await expect(prowl).toContainText('Unavailable in this case');
   await page.goto('/#/feature/' + push);
   const card = page.locator('.feature-tool').filter({ hasText: 'Paseo' });
-  await expect(card).toContainText('Error attention is explicitly excluded');
-  await expect(card).toContainText('Unavailable in this case');
+  await expect(card).toContainText('Failure');
+  await expect(card).toContainText('Requires a registered device');
   await card.locator('details summary').first().click();
   await expect(card.locator('.evidence-list a').first()).toHaveAttribute(
     'href',
@@ -345,19 +371,20 @@ test('the comparison separates shared rows, differences, explanations, statistic
 test('chooser comparisons keep their conditional requirements separate from existing filters', async ({
   page
 }) => {
-  const scope = encodeURIComponent(JSON.stringify({ [push]: { trigger: 'failure' } }));
+  const resume = 'sessions.lifecycle.resume';
+  const scope = encodeURIComponent(JSON.stringify({ [resume]: { agent: 'antigravity' } }));
   await page.goto(
-    '/#/choose?step=7&compare=paseo&compare=t3code&features=' +
+    '/#/choose?step=7&compare=prowl&compare=wake&features=' +
       worktree +
       '&mustHave=' +
-      push +
+      resume +
       '&chooseFeatureScopes=' +
       scope
   );
   await page.locator('.compare-tray .button').click();
   const table = page.locator('.desktop-compare-table');
   await expect(table.locator('.comparison-section').first()).toContainText('Chooser requirements');
-  await expect(table.locator('.comparison-row').first()).toContainText('Notification trigger: Failure');
+  await expect(table.locator('.comparison-row').first()).toContainText('For coding agent: Antigravity CLI');
   await expect(table.locator('.comparison-row').first()).toContainText('Not implemented');
   await page.locator('.back-link').click();
   await expect(page.locator('.filter-chips')).toContainText('Separate Git worktree per task');
@@ -366,7 +393,9 @@ test('chooser comparisons keep their conditional requirements separate from exis
 test('a searched or required agent is visible without expanding every row', async ({ page }) => {
   await page.goto('/#/browse?q=Pi');
   const found = tools.filter((t) => t.agents.some((a) => a.id === 'pi'));
-  await expect(page.locator('.agent-list > span:first-child')).toHaveText(found.map(() => 'Pi'));
+  await expect(page.locator('.agent-list > span:first-child')).toHaveText(
+    Array(firstPageCount(found.length)).fill('Pi')
+  );
   await page.setViewportSize({ width: 390, height: 812 });
   await expect(page.locator('.mobile-agents').first()).toContainText('Agents Pi');
   await page.goto('/#/browse?agents=copilot');

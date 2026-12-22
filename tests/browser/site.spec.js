@@ -6,7 +6,7 @@ test('directory searches, filters, URL restore, and a zero-result recovery', asy
   await page.goto('/');
   await expect(page.locator('.tool-table tbody tr')).toHaveCount(firstPageCount());
   await page.getByRole('searchbox', { name: 'Search tools' }).fill('OMC');
-  await expect(page.locator('.tool-table tbody tr')).toHaveCount(1);
+  await expect(page.locator('.tool-table tbody tr')).toHaveCount(firstPageCount(matches('q=OMC').length));
   await expect(page.locator('.tool-table')).toContainText('oh-my-claudecode');
   await page.locator('[data-feature-search="rail"]').fill('specified future time');
   await page.locator('.filter-rail input[data-feature="automation.triggers.once"]').check();
@@ -88,6 +88,7 @@ test('chooser separates confirmed and unverified requirements and restores answe
   expect(await confirmed.count()).toBeGreaterThan(0);
   await expect(page.locator('.possible-group summary')).toContainText('possible');
   await page.locator('.possible-group summary').click();
+  await page.locator('#possible-page').selectOption('all');
   await expect(page.locator('.possible-group')).toContainText('Unverified: Automatic worker dispatch');
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Your shortlist, explained.' })).toBeVisible();

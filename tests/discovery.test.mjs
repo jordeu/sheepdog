@@ -12,6 +12,7 @@ import {
 } from '../site/assets/discovery.js';
 import { comparisonFeatures } from '../site/assets/comparison.js';
 import {
+  LABELS,
   parseRoute,
   routeURL,
   sortTools,
@@ -75,6 +76,11 @@ test('topic and workflow filters intersect the active product set and respect or
   assert(matchesFeature('delivery.requests.create', 'open PR'));
   assert(matchesFeature('tasks.planning.delegate', 'delegate tasks'));
   assert(matchesFeature('review.inspection.side-by-side', 'side by side'));
+  assert(matchesFeature('sessions.conversation.copy', 'duplicate session'));
+  assert(matchesFeature('sessions.conversation.fork', 'fork session'));
+  assert(matchesFeature('git.changes.stage-hunk', 'stage hunk'));
+  assert(!matchesFeature('git.changes.stage-all', 'stage hunk'));
+  assert(!matchesFeature('git.changes.stage', 'stage all'));
   assert(!matchesFeature(worktree, 'PR'));
   assert(!matchesFeature('constructor', 'PR'));
   assert(rankFeatures(tools, { query: 'inbox notification' }).some((row) => row.id === inbox));
@@ -82,12 +88,13 @@ test('topic and workflow filters intersect the active product set and respect or
 });
 
 test('search distinguishes agent names, inboxes, boards and cron syntax from incidental text', () => {
-  for (const id of ['pi', 'amp', 'opencode', 'copilot']) {
-    const results = filterTools(tools, parseRoute('#/browse?q=' + id.toUpperCase()));
-    assert.deepEqual(
-      results,
-      tools.filter((t) => t.agents.some((a) => a.id === id))
-    );
+  for (const [id, label] of Object.entries(LABELS.agents)) {
+    const expected = tools.filter((t) => t.agents.some((a) => a.id === id));
+    for (const term of [id.toUpperCase(), label]) {
+      const results = filterTools(tools, parseRoute('#/browse?q=' + encodeURIComponent(term)));
+      assert.deepEqual(results, expected);
+    }
+    assert.deepEqual(filterTools(tools, parseRoute('#/browse?agents=' + id)), expected);
   }
   assert(!matchesFeature('attention.channels.os', 'inbox'));
   assert(matchesFeature(inbox, 'inbox'));
@@ -235,6 +242,7 @@ test('guide matrix keeps unknown tools, independent columns and the selected pro
         capabilityResult(t, 'attention.channels.push').status === 'yes'
     )
   );
+  assert(filterTools(tools, selection).includes(tool('kandev')));
   const matrix = guideMatrix(state);
   assert.equal(matrix.view, 'matrix');
   assert.deepEqual(matrix.matrixFeatures, [inbox, 'attention.channels.push']);
@@ -265,13 +273,13 @@ test('matrix counts across pages, honors exact conditions, and preserves the ini
   state.featureScopes[id] = { trigger: 'approval' };
   const input = ['agent-orchestrator', 'cezar', 'kandev', 'paseo', 'agentapi'].map(tool);
   const { ordered, counts } = matrixCoverage(input, state);
-  assert.deepEqual(ordered, input);
-  assert.deepEqual([...counts.values()], [4, 4, 4, 4, 0]);
+  assert.deepEqual(ordered.map((t) => t.id), ['kandev', 'agent-orchestrator', 'cezar', 'paseo', 'agentapi']);
+  assert.deepEqual([...counts.values()], [4, 4, 5, 4, 0]);
   state.featureScopes = {};
   const next = matrixCoverage([...input].reverse(), state);
   assert.deepEqual(
     next.ordered.map((t) => t.id),
-    ['agent-orchestrator', 'paseo', 'kandev', 'cezar', 'agentapi']
+    ['kandev', 'agent-orchestrator', 'paseo', 'cezar', 'agentapi']
   );
   assert.equal(next.counts.get('agent-orchestrator'), 5);
   assert.deepEqual(
@@ -310,18 +318,18 @@ test('comparison shared count includes only displayed rows matching the requeste
   assert.equal(comparisonFeatures(pair, state).sharedCount, scoped.sharedCount);
 });
 
-test('a product can support a channel and explicitly exclude a trigger without proving other cases', () => {
-  const id = 'attention.channels.push',
-    paseo = tool('paseo');
-  const evidence = capabilityEvidence(paseo, id);
+test('resume support and exclusions are specific to the agent adapter', () => {
+  const id = 'sessions.lifecycle.resume',
+    prowl = tool('prowl');
+  const evidence = capabilityEvidence(prowl, id);
   assert.equal(evidence.status, 'yes');
   assert.deepEqual(
     evidence.facts.map((f) => f.status),
     ['yes', 'no']
   );
-  assert.equal(capabilityEvidence(paseo, id, { trigger: 'failure' }).status, 'no');
-  assert.equal(capabilityEvidence(paseo, id, { trigger: 'approval' }).facts.length, 1);
-  assert.equal(capabilityEvidence(paseo, id, { trigger: 'quota' }).status, 'unknown');
+  assert.equal(capabilityEvidence(prowl, id, { agent: 'gemini' }).status, 'no');
+  assert.equal(capabilityEvidence(prowl, id, { agent: 'claude' }).facts.length, 1);
+  assert.equal(capabilityEvidence(prowl, id, { agent: 'aider' }).status, 'unknown');
 });
 
 test('activity metrics sort numerically with absent metrics last in both directions', () => {

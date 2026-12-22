@@ -34,8 +34,15 @@ export const SCOPE_OPTIONS = {
       pi: 'Pi',
       copilot: 'Copilot',
       goose: 'Goose',
-      antigravity: 'Antigravity',
-      qwen: 'Qwen Code'
+      antigravity: 'Antigravity CLI',
+      kiro: 'Kiro CLI',
+      cline: 'Cline',
+      qwen: 'Qwen Code',
+      grok: 'Grok Build',
+      kimi: 'Kimi Code',
+      rovo: 'Rovo Dev',
+      droid: 'Factory Droid',
+      auggie: 'Auggie'
     }
   },
   os: { label: 'Execution host OS', values: { macos: 'macOS', linux: 'Linux', windows: 'Windows' } },
