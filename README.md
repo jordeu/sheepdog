@@ -4,6 +4,8 @@ Sheepdog is a searchable directory of tools for coordinating AI coding agents. F
 
 **[Browse the directory](https://jordeu.github.io/sheepdog/#/browse)**
 
+The [22 December catalog refresh](research/catalog-refresh.md) covers 233 tools and 247 features with confirmed implementations. Compare [ways to stage Git changes](https://jordeu.github.io/sheepdog/#/browse?view=matrix&matrixFeature=git.changes.stage-all&matrixFeature=git.changes.stage&matrixFeature=git.changes.stage-hunk&mostMatches=1) or [ways to branch a conversation](https://jordeu.github.io/sheepdog/#/browse?view=matrix&matrixFeature=sessions.conversation.copy&matrixFeature=sessions.conversation.fork&mostMatches=1).
+
 ## Which tools qualify?
 
 At the latest check, each listed tool met both requirements.

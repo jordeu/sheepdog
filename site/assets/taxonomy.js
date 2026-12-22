@@ -181,6 +181,11 @@ export const FEATURE_GROUPS = [
             "description": "Steer or insert input mid-turn through a supported provider path."
           },
           {
+            "id": "sessions.conversation.copy",
+            "label": "Branch a saved conversation",
+            "description": "Start a separate conversation with the history of a saved session. The original conversation stays available."
+          },
+          {
             "id": "sessions.conversation.fork",
             "label": "Fork a conversation from a message",
             "description": "Try a second approach from an earlier message while keeping the original conversation available."
@@ -986,9 +991,19 @@ export const FEATURE_GROUPS = [
             "description": "Inspect which lines changed before committing an agent’s work or accepting a branch."
           },
           {
+            "id": "git.changes.stage-all",
+            "label": "Stage all workspace changes",
+            "description": "Include the whole working tree in the next commit. Some tools do this automatically as part of committing an agent’s work."
+          },
+          {
             "id": "git.changes.stage",
             "label": "Stage selected files or changes",
             "description": "Choose which files or edits go into the next commit. This helps keep an unrelated agent change out of a focused fix."
+          },
+          {
+            "id": "git.changes.stage-hunk",
+            "label": "Stage individual diff hunks",
+            "description": "Pick one block of changes within a file for the next commit while leaving other edits in that file unstaged."
           },
           {
             "id": "git.changes.commit",

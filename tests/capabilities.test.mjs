@@ -1,13 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { capabilityResult, evaluateFeatures, selectFeature, changeFeatureSelection, populatedFeatures, leafIDs, featureLabel } from '../site/assets/capabilities.js';
+import { capabilityResult, evaluateFeatures, selectFeature, changeFeatureSelection, populatedFeatures, leafIDs, featureLabel, SCOPE_OPTIONS } from '../site/assets/capabilities.js';
 import { FEATURES, parseRoute, routeURL, filterTools, evaluateTool, recommend } from '../site/assets/model.js';
 import { reviewedTools } from '../scripts/catalog.mjs';
 
 // Historical reviews remain useful test fixtures as projects enter and leave the directory.
 const tools = reviewedTools(JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url))));
 const tool = id => tools.find(t => t.id === id);
+
+test('each finding is reachable in the matrix under its recorded conditions', () => {
+  for (const project of tools) {
+    for (const [id, facts] of Object.entries(project.capabilities)) {
+      for (const fact of facts) {
+        let filters = [{ implementation: fact.implementation }];
+        for (const [key, values] of Object.entries(fact.scope)) {
+          const options = values.includes('*') ? Object.keys(SCOPE_OPTIONS[key].values) : values;
+          filters = filters.flatMap(filter => options.map(value => ({ ...filter, [key]: value })));
+        }
+        for (const filter of filters) {
+          const result = capabilityResult(project, id, filter);
+          const context = `${project.id} ${id} ${JSON.stringify(filter)}`;
+          assert.equal(result.status, fact.status, context);
+          assert(result.facts.some(match => match.summary === fact.summary), context);
+        }
+      }
+    }
+  }
+});
 
 test('a parent requires one confirmed descendant and does not fan broad claims into children', () => {
   assert.equal(capabilityResult(tool('cezar'), 'any:automation.engine').status, 'yes');
@@ -49,7 +69,8 @@ test('notification channel, trigger and action must be supported in the same fac
   assert.equal(capabilityResult(tool('cezar'), 'attention.channels.os', { trigger: 'approval', action: 'open' }).status, 'yes');
   assert.equal(capabilityResult(tool('cezar'), 'attention.channels.os', { trigger: 'approval', action: 'reply' }).status, 'unknown');
   assert.equal(capabilityResult(tool('paseo'), 'attention.channels.push', { trigger: 'approval' }).status, 'yes');
-  assert.equal(capabilityResult(tool('paseo'), 'attention.channels.push', { trigger: 'failure' }).status, 'no');
+  assert.equal(capabilityResult(tool('paseo'), 'attention.channels.push', { trigger: 'failure' }).status, 'yes');
+  assert.equal(capabilityResult(tool('paseo'), 'attention.channels.push', { trigger: 'quota' }).status, 'unknown');
   assert.equal(capabilityResult(tool('paseo'), 'attention.channels.push', { trigger: 'approval', action: 'approve' }).status, 'unknown');
 });
 
@@ -74,6 +95,27 @@ test('an add-on cannot satisfy a built-in implementation requirement', () => {
   assert.equal(capabilityResult(tool('paseo'), 'workspaces.provisioning.ignored').status, 'yes');
   assert.equal(capabilityResult(tool('paseo'), 'workspaces.provisioning.ignored', { implementation: 'builtin' }).status, 'unknown');
   assert.equal(capabilityResult(tool('paseo'), 'workspaces.provisioning.ignored', { implementation: 'first-party-addon' }).status, 'yes');
+});
+
+test('whole-session copies and branches from a chosen message have independent evidence', () => {
+  assert.equal(capabilityResult(tool('pane'), 'sessions.conversation.copy').status, 'yes');
+  assert.equal(capabilityResult(tool('pane'), 'sessions.conversation.fork').status, 'unknown');
+  assert.equal(capabilityResult(tool('slayzone'), 'sessions.conversation.fork').status, 'yes');
+});
+
+test('staging the whole tree does not imply a choice of files or hunks', () => {
+  assert.equal(capabilityResult(tool('agentvan'), 'git.changes.stage-all').status, 'yes');
+  assert.equal(capabilityResult(tool('agentvan'), 'git.changes.stage').status, 'unknown');
+  assert.equal(capabilityResult(tool('agentvan'), 'git.changes.stage-hunk').status, 'unknown');
+  assert.equal(capabilityResult(tool('ordewell'), 'git.changes.stage-hunk').status, 'yes');
+  assert.equal(capabilityResult(tool('ordewell'), 'git.changes.stage').status, 'yes');
+});
+
+test('direct terminal attachment respects Herdr’s platform restrictions', () => {
+  const attach = 'sessions.lifecycle.attach';
+  assert.equal(capabilityResult(tool('herdr'), attach).status, 'yes');
+  assert.equal(capabilityResult(tool('herdr'), attach, { os: 'linux' }).status, 'yes');
+  assert.equal(capabilityResult(tool('herdr'), attach, { os: 'windows' }).status, 'no');
 });
 
 test('group/leaf choices, scopes, alternatives and chooser answers survive shared URLs', () => {
@@ -112,12 +154,13 @@ test('legacy attention links retain their original audited meaning despite the n
 });
 
 test('chooser and directory use the same scoped evaluator and explain absent vs unverified requirements', () => {
-  const state = parseRoute('#/browse?features=attention.channels.push');
-  const where = { trigger: 'failure' }; state.featureScopes = { 'attention.channels.push': where };
+  const state = parseRoute('#/browse?features=sessions.lifecycle.resume');
+  state.featureScopes = { 'sessions.lifecycle.resume': { agent: 'antigravity' } };
   state.answers.features = [...state.filters.features]; state.answers.featureScopes = structuredClone(state.featureScopes); state.answers.includeArchived = true;
   const results = recommend(tools, state.answers);
   assert.deepEqual(new Set(results.confirmed.map(r => r.tool.id)), new Set(filterTools(tools, state).map(t => t.id)));
-  assert.equal(evaluateTool(tool('paseo'), state.answers).missing.length, 1);
+  assert(results.confirmed.some(r => r.tool.id === 'wake'));
+  assert.equal(evaluateTool(tool('prowl'), state.answers).missing.length, 1);
   assert.equal(evaluateTool(tool('claude-squad'), state.answers).unknown.length, 1);
 });
 
@@ -140,12 +183,16 @@ test('refining a scoped family preserves its requirements on the selected child'
   assert.deepEqual(result, { features: ['attention.channels.os'], scopes: { 'attention.channels.os': { trigger: 'approval', action: 'open' } } });
   assert.equal(evaluateFeatures(tool('cezar'), result.features, 'all', result.scopes).status, 'yes');
   const narrowed = changeFeatureSelection(['any:attention.channels'], { 'any:attention.channels': { trigger: 'failure' } }, 'attention.channels.push', true);
-  assert.equal(evaluateFeatures(tool('paseo'), narrowed.features, 'all', narrowed.scopes).status, 'no');
+  assert.equal(evaluateFeatures(tool('paseo'), narrowed.features, 'all', narrowed.scopes).status, 'yes');
+  const excluded = changeFeatureSelection(['any:sessions.lifecycle'], { 'any:sessions.lifecycle': { agent: 'gemini' } }, 'sessions.lifecycle.resume', true);
+  assert.equal(evaluateFeatures(tool('prowl'), excluded.features, 'all', excluded.scopes).status, 'no');
 });
 
 test('a restriction-specific negative cannot claim that every variant is absent', () => {
   const clone = structuredClone(tool('paseo'));
-  clone.capabilities['attention.channels.push'] = clone.capabilities['attention.channels.push'].filter(f => f.status === 'no');
+  clone.capabilities['attention.channels.push'] = [
+    { status: 'no', summary: 'Test fixture', scope: { trigger: ['failure'] }, conditions: [], implementation: 'builtin', evidence: [] }
+  ];
   assert.equal(capabilityResult(clone, 'attention.channels.push').status, 'unknown');
   assert.equal(capabilityResult(clone, 'attention.channels.push', { trigger: 'failure' }).status, 'no');
   assert.equal(capabilityResult(clone, 'attention.channels.push', { trigger: 'approval' }).status, 'unknown');

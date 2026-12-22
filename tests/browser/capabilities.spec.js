@@ -71,17 +71,30 @@ test('unverified vocabulary is optional, searchable and never a confirmed match'
   await expect(page.locator('.possible-group')).toContainText('Unverified:');
 });
 
-test('chooser transfers scoped alternative requirements to browsing without changing matches', async ({ page }) => {
+test('chooser transfers failure alerts to browsing without changing matches', async ({ page }) => {
   const expected = matches(failurePush + '&status=active').map((t) => t.name);
+  expect(expected).toContain('Paseo');
   await page.goto('/#/choose?step=7&mustHave=attention.channels.push&chooseFeatureScopes=' + failureScope);
   await expect(page.locator('#confirmed-matches .recommendation h3')).toHaveText(expected.slice(0, MATCH_PAGE_SIZE));
-  if (expected.length) await page.locator('#possible-summary').click();
-  await page.locator('#possible-page').selectOption('all');
-  const paseo = page.locator('.possible-group .recommendation').filter({has:page.getByRole('heading',{name:'Paseo'})});
-  await expect(paseo).toContainText('Missing: Mobile push');
   await page.getByRole('button',{name:'Browse these requirements'}).click();
   await expect(page.locator('.filter-chips')).toContainText('Failure');
   await expect(page.locator('.tool-table .tool-name')).toHaveText(expected.slice(0, PAGE_SIZE));
+});
+
+test('chooser distinguishes agent-specific resume support from exclusions', async ({ page }) => {
+  const scopes = encodeURIComponent(JSON.stringify({'sessions.lifecycle.resume':{agent:'antigravity'}}));
+  const results = matches('features=sessions.lifecycle.resume&featureScopes='+scopes);
+  await page.goto('/#/choose?step=7&mustHave=sessions.lifecycle.resume&chooseFeatureScopes='+scopes);
+  await expect(page.getByRole('heading',{name:results.length+' confirmed matches'})).toBeVisible();
+  await expect(page.locator('#confirmed-matches')).toContainText('Wake');
+  await page.locator('#possible-summary').click();
+  await page.locator('#possible-page').selectOption('all');
+  const prowl = page.locator('.possible-group .recommendation').filter({has:page.getByRole('heading',{name:'Prowl'})});
+  await expect(prowl).toContainText('Missing: Resume a saved agent conversation');
+  await page.getByRole('button',{name:'Browse these requirements'}).click();
+  await expect(page.locator('.filter-chips')).toContainText('Antigravity CLI');
+  await expect(page.locator('.tool-table tbody tr')).toHaveCount(firstPageCount(results.length));
+  await expect(page.locator('.tool-table .tool-name')).toContainText(['Wake']);
 });
 
 test('granular detail and comparisons expose implementation conditions and pinned evidence', async ({ page }) => {
@@ -120,10 +133,10 @@ test('mobile feature search, conditions and apply retain a dismissed draft', asy
 
 test('comparison applies the same scoped requirements as browsing and the chooser', async ({ page }) => {
   const scopes = encodeURIComponent(JSON.stringify({'attention.channels.push':{trigger:'failure'}}));
-  await page.goto('/#/compare?compare=paseo&compare=t3code&features=attention.channels.push&featureScopes='+scopes);
+  await page.goto('/#/compare?compare=paseo&compare=t3code&compare=vicoa&features=attention.channels.push&featureScopes='+scopes);
   const row=page.locator('.desktop-compare-table tbody tr').filter({hasText:'Mobile push notifications'});
   await expect(row).toContainText('Notification trigger: Failure');
-  await expect(row).toContainText('Not implemented');
+  await expect(row.locator('.status-text.yes')).toHaveText(['Implemented', 'Implemented']);
   await expect(row).toContainText('Unknown');
 });
 
